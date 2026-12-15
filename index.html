@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Азкары</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f6f1;
+  font-family: Arial, sans-serif;
+  color: #173e32;
+}
+header {
+  background: #174d3b;
+  color: #ead7a0;
+  padding: 30px 15px;
+  text-align: center;
+}
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+button {
+  background: #174d3b;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+nav button.active {
+  background: #92702e;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 16px;
+  border: 2px solid transparent;
+}
+.card.done {
+  background: #d9efdf;
+  border-color: #39965a;
+}
+.arabic {
+  font-size: 30px;
+  line-height: 1.9;
+  text-align: right;
+}
+.card button {
+  width: 100%;
+}
+progress {
+  width: 100%;
+  height: 18px;
+  accent-color: #26864c;
+}
+#reset {
+  width: 100%;
+  background: #66776e;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="arabic" style="text-align:center">
+    أَذْكَار
+  </div>
+  <h1>Азкары</h1>
+  <p>Поминание Аллаха</p>
+</header>
+
+<main>
+<nav id="menu"></nav>
+<h2 id="heading"></h2>
+<p id="status"></p>
+<progress id="progress" value="0" max="100"></progress>
+<div id="list"></div>
+<button id="reset">Начать заново</button>
+</main>
+
+<script>
+const data = {
+  "Утренние": [
+    ["Субханаллахи ва бихамдихи",
+     "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+     "Пречист Аллах, и хвала Ему.",
+     100, "Муслим, 2692"]
+  ],
+  "Вечерние": [
+    ["Субханаллахи ва бихамдихи",
+     "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+     "Пречист Аллах, и хвала Ему.",
+     100, "Муслим, 2692"]
+  ],
+  "После намаза": [
+    ["Субханаллах", "سُبْحَانَ اللَّهِ",
+     "Пречист Аллах.", 33, "Муслим, 597"],
+    ["Альхамдулиллях", "الْحَمْدُ لِلَّهِ",
+     "Хвала Аллаху.", 33, "Муслим, 597"],
+    ["Аллаху Акбар", "اللَّهُ أَكْبَرُ",
+     "Аллах Велик.", 33, "Муслим, 597"],
+    ["Завершающее поминание",
+     "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+     "Нет божества, достойного поклонения, кроме Аллаха, Единого, у Которого нет сотоварища. Ему принадлежит власть и хвала, и Он над всякой вещью мощен.",
+     1, "Муслим, 597"]
+  ],
+  "Перед сном": [
+    ["Субханаллах", "سُبْحَانَ اللَّهِ",
+     "Пречист Аллах.", 33, "Бухари, 6318"],
+    ["Альхамдулиллях", "الْحَمْدُ لِلَّهِ",
+     "Хвала Аллаху.", 33, "Бухари, 6318"],
+    ["Аллаху Акбар", "اللَّهُ أَكْبَرُ",
+     "Аллах Велик.", 34, "Бухари, 6318"]
+  ]
+};
+
+let section = "Утренние";
+
+function dateKey() {
+  const d = new Date();
+  return [d.getFullYear(), d.getMonth()+1,
+          d.getDate()].join("-");
+}
+
+let day = dateKey();
+let saved = {};
+
+function load() {
+  try {
+    saved = JSON.parse(
+      localStorage.getItem("azkar-" + day)
+    ) || {};
+  } catch(e) { saved = {}; }
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      "azkar-" + day, JSON.stringify(saved)
+    );
+  } catch(e) {}
+}
+
+function render() {
+  if (day !== dateKey()) {
+    day = dateKey();
+    load();
+  }
+
+  const menu = document.getElementById("menu");
+  menu.innerHTML = "";
+
+  Object.keys(data).forEach(name => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    if (name === section) b.className = "active";
+    b.onclick = () => {
+      section = name;
+      render();
+    };
+    menu.appendChild(b);
+  });
+
+  document.getElementById("heading")
+    .textContent = section + " азкары";
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  let completed = 0;
+
+  data[section].forEach((item, i) => {
+    const key = section + "-" + i;
+    const count = saved[key] || 0;
+    const done = count >= item[3];
+    if (done) completed++;
+
+    const card = document.createElement("article");
+    card.className = done ? "card done" : "card";
+
+    card.innerHTML = `
+      <h3>${item[0]}</h3>
+      <p class="arabic" lang="ar" dir="rtl">${item[1]}</p>
+      <p>${item[2]}</p>
+      <small>Источник: ${item[4]}</small>
+      <p>Повторений: ${count} / ${item[3]}</p>
+    `;
+
+    const btn = document.createElement("button");
+    btn.textContent = done
+      ? "✓ Прочитано"
+      : "Прочитал +1";
+    btn.disabled = done;
+
+    btn.onclick = () => {
+      if (day !== dateKey()) {
+        render();
+        return;
+      }
+      saved[key] = Math.min(count + 1, item[3]);
+      save();
+      render();
+    };
+
+    card.appendChild(btn);
+    list.appendChild(card);
+  });
+
+  const total = data[section].length;
+  document.getElementById("status").textContent =
+    "Прочитано: " + completed + " из " + total;
+
+  document.getElementById("progress").value =
+    completed / total * 100;
+}
+
+document.getElementById("reset").onclick = () => {
+  if (confirm("Обнулить прогресс этого раздела?")) {
+    data[section].forEach((item, i) => {
+      delete saved[section + "-" + i];
+    });
+    save();
+    render();
+  }
+};
+
+load();
+render();
+setInterval(() => {
+  if (day !== dateKey()) render();
+}, 30000);
+</script>
+</body>
+</html>
