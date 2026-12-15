@@ -7,351 +7,341 @@
 <title>Мои азкары</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f1;color:#174d3b;font-family:Arial,sans-serif}
-header{background:#174d3b;color:#ead7a0;text-align:center;padding:25px}
-main{max-width:700px;margin:auto;padding:15px}
-button{border:0;border-radius:12px;background:#174d3b;color:white;padding:14px;font-size:16px;cursor:pointer}
-button:disabled{opacity:.55}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.active{background:#92702e}
-.card{background:white;border-radius:16px;padding:18px;margin:12px 0;border:2px solid transparent}
-.done{background:#d9efdf;border-color:#39965a}
-.arabic{font-size:30px;line-height:1.9;text-align:right}
-.full{width:100%;margin-top:10px}
-progress{width:100%;height:18px;accent-color:#27854b}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.day{padding:10px 0;background:#eee;border-radius:8px}
-.completed{background:#27854b;color:white}
-.today{outline:2px solid #92702e}
-small{color:#66776e}
-.history{padding:14px;border-bottom:1px solid #ddd}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+body{
+margin:0;
+background:#f4f6f1;
+color:#174d3b;
+font-family:Arial,sans-serif;
+}
+header{
+background:#174d3b;
+color:#ead7a0;
+text-align:center;
+padding:25px 15px;
+}
+main{
+max-width:700px;
+margin:auto;
+padding:15px;
+}
+nav{
+display:flex;
+gap:10px;
+}
+button{
+background:#174d3b;
+color:white;
+border:0;
+border-radius:12px;
+padding:15px;
+font-size:16px;
+cursor:pointer;
+}
+nav button{flex:1}
+button.active{background:#92702e}
+button:disabled{opacity:.5}
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:16px;
+border:2px solid transparent;
+box-shadow:0 2px 8px #0000000a;
+}
+.done{
+background:#d9efdf;
+border-color:#40966b;
+}
+.arabic{
+font-size:30px;
+line-height:2;
+text-align:right;
+direction:rtl;
+}
+label{
+display:flex;
+align-items:center;
+gap:12px;
+padding:15px;
+background:#edf3ed;
+border-radius:10px;
+font-weight:bold;
+}
+input[type=checkbox]{
+width:25px;
+height:25px;
+accent-color:#174d3b;
+}
+.full{width:100%}
+progress{
+width:100%;
+height:20px;
+accent-color:#174d3b;
+}
+table{
+width:100%;
+border-collapse:collapse;
+text-align:center;
+}
+td,th{
+padding:12px 4px;
+border-bottom:1px solid #ddd;
+}
+small{color:#65786d}
 </style>
 </head>
 <body>
 
 <header>
-<div style="font-size:40px">أَذْكَار</div>
+<div style="font-size:25px">
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+</div>
 <h1>Мои азкары</h1>
 <p>Ежедневное поминание Аллаха</p>
 </header>
 
 <main>
 
-<div class="card">
-<h2>Мой прогресс сегодня</h2>
-<p id="date"></p>
-<h2 id="percent">0%</h2>
-<progress id="progress" max="100"></progress>
-<p id="status"></p>
-<button class="full" id="finish">
-✓ Подтверждаю прочтение всех азкаров
+<nav>
+<button id="morning" onclick="choose('morning')">
+☀️ Утренние
 </button>
-<p id="message"></p>
+<button id="evening" onclick="choose('evening')">
+🌙 Вечерние
+</button>
+</nav>
+
+<div class="card">
+<h3 id="heading"></h3>
+<p id="today"></p>
+<p id="status"></p>
+<progress id="progress"></progress>
 </div>
 
-<nav id="menu"></nav>
-<h2 id="heading"></h2>
 <div id="list"></div>
 
-<div class="card">
-<h2>📅 Моя история</h2>
-<div class="stats">
-<div>
-<h2 id="total">0</h2>
-Дней завершено
-</div>
-<div>
-<h2 id="streak">0</h2>
-Дней подряд
-</div>
-</div>
-<h3 id="month"></h3>
-<div class="calendar" id="calendar"></div>
-<h3>История чтения</h3>
-<div id="history"></div>
-</div>
+<button class="full" id="finish" onclick="finishDay()">
+✓ Все азкары прочитаны
+</button>
 
-<p style="text-align:center">
-<small>Ваши отметки сохраняются в браузере.</small>
-</p>
+<div class="card">
+<h2>📅 История чтения</h2>
+<p id="total"></p>
+<table>
+<thead>
+<tr>
+<th>День</th>
+<th>Дата</th>
+<th>Утро</th>
+<th>Вечер</th>
+</tr>
+</thead>
+<tbody id="history"></tbody>
+</table>
+</div>
 
 </main>
 
 <script>
 
-const data={
-"Утренние":[
-["Субхьаналлох1и ва бихьамдих1и",
-"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-"Пречист Аллах, и хвала Ему.",
-100,"Муслим, 2692"]
-],
-"Вечерние":[
-["Субхьаналлох1и в бихьамдих1и",
-"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-"Пречист Аллах, и хвала Ему.",
-100,"Муслим, 2692"]
-]
+const common = [
+{
+id:"ikhlas",
+name:"Сура Аль-Ихляс",
+arabic:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+trans:"Куль хуваллаху ахад. Аллахус-самад. Лям ялид ва лям юляд. Ва лям якуль-ляху куфуван ахад.",
+meaning:"Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.",
+count:3,
+source:"Коран, 112. Абу Дауд, 5082."
+},
+{
+id:"falaq",
+name:"Сура Аль-Фаляк",
+arabic:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+trans:"Куль а'узу би раббиль-фаляк. Мин шарри ма халяк. Ва мин шарри гасикин иза вакаб. Ва мин шаррин-наффасати филь-'укад. Ва мин шарри хасидин иза хасад.",
+meaning:"Скажи: прибегаю к защите Господа рассвета от зла того, что Он сотворил, от зла мрака, когда он наступает, от зла дующих на узлы и от зла завистника, когда он завидует.",
+count:3,
+source:"Коран, 113. Абу Дауд, 5082."
+},
+{
+id:"nas",
+name:"Сура Ан-Нас",
+arabic:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+trans:"Куль а'узу би раббин-нас. Маликин-нас. Иляхин-нас. Мин шарриль-васвасиль-ханнас. Аллязи ювасвису фи судурин-нас. Миналь-джиннати ван-нас.",
+meaning:"Скажи: прибегаю к защите Господа людей, Царя людей, Бога людей, от зла отступающего искусителя, который внушает в груди людей, из числа джиннов и людей.",
+count:3,
+source:"Коран, 114. Абу Дауд, 5082."
+},
+{
+id:"bismillah",
+name:"Защита от вреда",
+arabic:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+trans:"Бисмилляхиллязи ля ядурру ма'асмихи шай'ун филь-арды ва ля фис-самаи ва хувас-сами'уль-'алим.",
+meaning:"С именем Аллаха, с именем Которого ничто не причинит вреда ни на земле, ни на небе. Он — Слышащий, Знающий.",
+count:3,
+source:"Абу Дауд, 5088."
+},
+{
+id:"tasbih",
+name:"Прославление Аллаха",
+arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+trans:"Субханаллахи ва бихамдихи.",
+meaning:"Пречист Аллах, и хвала Ему.",
+count:100,
+source:"Муслим, 2692."
+}
+];
+
+const azkars = {
+morning:[...common],
+evening:[...common]
 };
 
-const $=id=>document.getElementById(id);
-let section="Утренние";
+let category="morning";
+const storageKey="azkar_daily_v1";
 
-function dateKey(d=new Date()){
+let data={};
+
+try{
+data=JSON.parse(localStorage.getItem(storageKey))||{};
+}catch(e){
+data={};
+}
+
+function dateKey(){
+const d=new Date();
 return d.getFullYear()+"-"+
 String(d.getMonth()+1).padStart(2,"0")+"-"+
 String(d.getDate()).padStart(2,"0");
 }
 
-function read(key){
-try{
-return JSON.parse(localStorage.getItem(key))||{};
-}catch(e){
-return {};
-}
-}
-
-let records=read("azkar-history-v2");
-let today=dateKey();
-
 function current(){
-if(!records[today]){
-records[today]={counts:{},finished:false};
+const day=dateKey();
+if(!data[day]){
+data[day]={
+morning:{checked:{},finished:false},
+evening:{checked:{},finished:false}
+};
 }
-return records[today];
+return data[day][category];
 }
 
 function save(){
 try{
-localStorage.setItem("azkar-history-v2",JSON.stringify(records));
-return true;
+localStorage.setItem(storageKey,JSON.stringify(data));
 }catch(e){
-alert("Не удалось сохранить историю.");
-return false;
+alert("Браузер не смог сохранить историю.");
 }
+}
+
+function choose(type){
+category=type;
+render();
+}
+
+function mark(id,value){
+const state=current();
+state.checked[id]=value;
+state.finished=false;
+save();
+render();
+}
+
+function finishDay(){
+const state=current();
+if(!azkars[category].every(a=>state.checked[a.id])){
+return;
+}
+state.finished=true;
+save();
+render();
 }
 
 function render(){
-today=dateKey();
-const record=current();
+const state=current();
+const items=azkars[category];
+const count=items.filter(a=>state.checked[a.id]).length;
 
-$("date").textContent=new Date().toLocaleDateString("ru-RU");
+document.getElementById("morning").classList.toggle("active",category==="morning");
+document.getElementById("evening").classList.toggle("active",category==="evening");
 
-let total=0,done=0;
+document.getElementById("heading").textContent=
+category==="morning"?"☀️ Утренние азкары":"🌙 Вечерние азкары";
 
-Object.keys(data).forEach(name=>{
-data[name].forEach((item,i)=>{
-total++;
-if((record.counts[name+"-"+i]||0)>=item[3])done++;
-});
-});
+document.getElementById("today").textContent=
+new Date().toLocaleDateString("ru-RU");
 
-const percent=Math.round(done/total*100);
+document.getElementById("status").textContent=
+"Прочитано: "+count+" из "+items.length;
 
-$("percent").textContent=percent+"%";
-$("progress").value=percent;
-$("status").textContent="Прочитано "+done+" из "+total;
-$("finish").disabled=done!==total||record.finished;
+const progress=document.getElementById("progress");
+progress.max=items.length;
+progress.value=count;
 
-$("finish").textContent=record.finished?
-"✓ День завершён":
-"✓ Подтверждаю прочтение всех азкаров";
+document.getElementById("list").innerHTML=
+items.map((a,i)=>`
+<div class="card ${state.checked[a.id]?"done":""}">
+<h3>${i+1}. ${a.name}</h3>
+<div class="arabic" lang="ar">${a.arabic}</div>
+<p><b>Транскрипция:</b><br>${a.trans}</p>
+<p><b>Перевод:</b><br>${a.meaning}</p>
+<p><b>Повторить: ${a.count} раз</b></p>
+<p><small>${a.source}</small></p>
+<label>
+<input type="checkbox"
+${state.checked[a.id]?"checked":""}
+onchange="mark('${a.id}',this.checked)">
+${state.checked[a.id]?"✓ Прочитано":"Я прочитал"}
+</label>
+</div>
+`).join("");
 
-$("message").textContent=record.finished?
-"Альхамдулиллях! День отмечен в истории.":
-"Завершите утренние и вечерние азкары.";
-
-$("menu").innerHTML="";
-
-Object.keys(data).forEach(name=>{
-const b=document.createElement("button");
-const complete=data[name].every((item,i)=>
-(record.counts[name+"-"+i]||0)>=item[3]);
-
-b.textContent=(complete?"✓ ":name==="Утренние"?"☀ ":"☾ ")+name;
-if(name===section)b.className="active";
-b.onclick=()=>{
-section=name;
-render();
-};
-$("menu").appendChild(b);
-});
-
-$("heading").textContent=section+" азкары";
-$("list").innerHTML="";
-
-data[section].forEach((item,i)=>{
-
-const key=section+"-"+i;
-const count=Math.min(record.counts[key]||0,item[3]);
-const complete=count>=item[3];
-
-const card=document.createElement("article");
-card.className=complete?"card done":"card";
-
-card.innerHTML=`
-<h3>${complete?"✓ ":""}${item[0]}</h3>
-<p class="arabic" lang="ar" dir="rtl">${item[1]}</p>
-<p>${item[2]}</p>
-<small>Источник: ${item[4]}</small>
-<p>Повторений: ${count} / ${item[3]}</p>`;
-
-const b=document.createElement("button");
-b.className="full";
-b.textContent=complete?"✓ Прочитано":"Прочитал +1";
-b.disabled=complete;
-
-b.onclick=()=>{
-if(today!==dateKey()){
-render();
-return;
-}
-record.counts[key]=Math.min(count+1,item[3]);
-save();
-render();
-};
-
-card.appendChild(b);
-
-if(!complete){
-
-const check=document.createElement("button");
-check.className="full";
-check.textContent="✓ Все повторения прочитаны";
-
-check.onclick=()=>{
-if(today!==dateKey()){
-render();
-return;
-}
-if(confirm("Вы прочитали все "+item[3]+" повторений?")){
-record.counts[key]=item[3];
-save();
-render();
-}
-};
-
-card.appendChild(check);
-}
-
-$("list").appendChild(card);
-});
+const finish=document.getElementById("finish");
+finish.disabled=count!==items.length||state.finished;
+finish.textContent=state.finished?
+"✓ Азкары завершены":
+"✓ Все азкары прочитаны";
 
 renderHistory();
 }
 
-$("finish").onclick=()=>{
+function renderHistory(){
+const dates=Object.keys(data).filter(d=>
+data[d].morning.finished||
+data[d].evening.finished
+).sort();
 
-if(today!==dateKey()){
-render();
+document.getElementById("total").textContent=
+"Полностью завершённых дней: "+
+dates.filter(d=>data[d].morning.finished&&data[d].evening.finished).length;
+
+if(!dates.length){
+document.getElementById("history").innerHTML=
+'<tr><td colspan="4">Пока нет завершённых дней</td></tr>';
 return;
 }
 
-const r=current();
-
-const all=Object.keys(data).every(name=>
-data[name].every((item,i)=>
-(r.counts[name+"-"+i]||0)>=item[3]));
-
-if(!all)return;
-
-r.finished=true;
-
-if(!save())r.finished=false;
-
-render();
-};
-
-function renderHistory(){
-
-const dates=Object.keys(records)
-.filter(k=>records[k].finished).sort();
-
-$("total").textContent=dates.length;
-
-let streak=0;
-let d=new Date();
-
-if(!records[dateKey(d)]?.finished){
-d.setDate(d.getDate()-1);
+document.getElementById("history").innerHTML=
+dates.map((d,i)=>`
+<tr>
+<td>${i+1}-й</td>
+<td>${d.split("-").reverse().join(".")}</td>
+<td>${data[d].morning.finished?"✅":"⬜"}</td>
+<td>${data[d].evening.finished?"✅":"⬜"}</td>
+</tr>
+`).join("");
 }
 
-while(records[dateKey(d)]?.finished){
-streak++;
-d.setDate(d.getDate()-1);
-}
-
-$("streak").textContent=streak;
-
-const now=new Date();
-
-$("month").textContent=now.toLocaleDateString(
-"ru-RU",{month:"long",year:"numeric"});
-
-const cal=$("calendar");
-cal.innerHTML="";
-
-["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(n=>{
-const el=document.createElement("small");
-el.textContent=n;
-cal.appendChild(el);
-});
-
-const y=now.getFullYear();
-const m=now.getMonth();
-
-const offset=(new Date(y,m,1).getDay()+6)%7;
-
-for(let i=0;i<offset;i++){
-cal.appendChild(document.createElement("div"));
-}
-
-const days=new Date(y,m+1,0).getDate();
-
-for(let i=1;i<=days;i++){
-
-const key=dateKey(new Date(y,m,i));
-const el=document.createElement("div");
-
-el.className="day";
-
-if(records[key]?.finished){
-el.classList.add("completed");
-}
-
-if(key===today){
-el.classList.add("today");
-}
-
-el.textContent=i+(records[key]?.finished?" ✓":"");
-
-cal.appendChild(el);
-}
-
-$("history").innerHTML="";
-
-if(!dates.length){
-$("history").textContent="Пока нет завершённых дней.";
-}
-
-dates.slice().reverse().forEach((key,i)=>{
-
-const el=document.createElement("div");
-el.className="history";
-
-el.textContent="✓ "+(dates.length-i)+"-й завершённый день — "+
-key.split("-").reverse().join(".");
-
-$("history").appendChild(el);
-});
-}
-
-render();
+let lastDate=dateKey();
 
 setInterval(()=>{
-if(today!==dateKey())render();
-},10000);
+if(lastDate!==dateKey()){
+lastDate=dateKey();
+render();
+}
+},1000);
+
+render();
 
 </script>
 </body>
