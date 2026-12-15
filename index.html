@@ -4,242 +4,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Азкары</title>
+<title>Мои азкары</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f4f6f1;
-  font-family: Arial, sans-serif;
-  color: #173e32;
-}
-header {
-  background: #174d3b;
-  color: #ead7a0;
-  padding: 30px 15px;
-  text-align: center;
-}
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 15px;
-}
-button {
-  background: #174d3b;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 16px;
-  cursor: pointer;
-}
-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-nav button.active {
-  background: #92702e;
-}
-.card {
-  background: white;
-  padding: 20px;
-  margin: 15px 0;
-  border-radius: 16px;
-  border: 2px solid transparent;
-}
-.card.done {
-  background: #d9efdf;
-  border-color: #39965a;
-}
-.arabic {
-  font-size: 30px;
-  line-height: 1.9;
-  text-align: right;
-}
-.card button {
-  width: 100%;
-}
-progress {
-  width: 100%;
-  height: 18px;
-  accent-color: #26864c;
-}
-#reset {
-  width: 100%;
-  background: #66776e;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f1;color:#174d3b;font-family:Arial,sans-serif}
+header{background:#174d3b;color:#ead7a0;text-align:center;padding:25px}
+main{max-width:700px;margin:auto;padding:15px}
+button{border:0;border-radius:12px;background:#174d3b;color:white;padding:14px;font-size:16px;cursor:pointer}
+button:disabled{opacity:.55}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.active{background:#92702e}
+.card{background:white;border-radius:16px;padding:18px;margin:12px 0;border:2px solid transparent}
+.done{background:#d9efdf;border-color:#39965a}
+.arabic{font-size:30px;line-height:1.9;text-align:right}
+.full{width:100%;margin-top:10px}
+progress{width:100%;height:18px;accent-color:#27854b}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{padding:10px 0;background:#eee;border-radius:8px}
+.completed{background:#27854b;color:white}
+.today{outline:2px solid #92702e}
+small{color:#66776e}
+.history{padding:14px;border-bottom:1px solid #ddd}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="arabic" style="text-align:center">
-    أَذْكَار
-  </div>
-  <h1>Азкары</h1>
-  <p>Поминание Аллаха</p>
+<div style="font-size:36px">أَذْكَار</div>
+<h1>Мои азкары</h1>
+<p>Ежедневное поминание Аллаха</p>
 </header>
-
 <main>
+<div class="card">
+<h2>Мой прогресс сегодня</h2>
+<p id="date"></p>
+<h2 id="percent">0%</h2>
+<progress id="progress" max="100"></progress>
+<p id="status"></p>
+<button class="full" id="finish">
+✓ Подтверждаю прочтение всех азкаров
+</button>
+<p id="message"></p>
+</div>
+
 <nav id="menu"></nav>
 <h2 id="heading"></h2>
-<p id="status"></p>
-<progress id="progress" value="0" max="100"></progress>
 <div id="list"></div>
-<button id="reset">Начать заново</button>
+
+<div class="card">
+<h2>📅 Моя история</h2>
+<div class="stats">
+<div>
+<h2 id="total">0</h2>
+Дней завершено
+</div>
+<div>
+<h2 id="streak">0</h2>
+Дней подряд
+</div>
+</div>
+<h3 id="month"></h3>
+<div class="calendar" id="calendar"></div>
+<h3>История чтения</h3>
+<div id="history"></div>
+</div>
+<p style="text-align:center">
+<small>Ваши отметки сохраняются на этом устройстве.</small>
+</p>
 </main>
 
 <script>
-const data = {
-  "Утренние": [
-    ["Субханаллахи ва бихамдихи",
-     "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-     "Пречист Аллах, и хвала Ему.",
-     100, "Муслим, 2692"]
-  ],
-  "Вечерние": [
-    ["Субханаллахи ва бихамдихи",
-     "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-     "Пречист Аллах, и хвала Ему.",
-     100, "Муслим, 2692"]
-  ],
-  "После намаза": [
-    ["Субханаллах", "سُبْحَانَ اللَّهِ",
-     "Пречист Аллах.", 33, "Муслим, 597"],
-    ["Альхамдулиллях", "الْحَمْدُ لِلَّهِ",
-     "Хвала Аллаху.", 33, "Муслим, 597"],
-    ["Аллаху Акбар", "اللَّهُ أَكْبَرُ",
-     "Аллах Велик.", 33, "Муслим, 597"],
-    ["Завершающее поминание",
-     "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-     "Нет божества, достойного поклонения, кроме Аллаха, Единого, у Которого нет сотоварища. Ему принадлежит власть и хвала, и Он над всякой вещью мощен.",
-     1, "Муслим, 597"]
-  ],
-  "Перед сном": [
-    ["Субханаллах", "سُبْحَانَ اللَّهِ",
-     "Пречист Аллах.", 33, "Бухари, 6318"],
-    ["Альхамдулиллях", "الْحَمْدُ لِلَّهِ",
-     "Хвала Аллаху.", 33, "Бухари, 6318"],
-    ["Аллаху Акбар", "اللَّهُ أَكْبَرُ",
-     "Аллах Велик.", 34, "Бухари, 6318"]
-  ]
+const data={
+"Утренние":[
+["Субханаллахи ва бихамдихи",
+"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+"Пречист Аллах, и хвала Ему.",
+100,"Муслим, 2692"]
+],
+"Вечерние":[
+["Субханаллахи ва бихамдихи",
+"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+"Пречист Аллах, и хвала Ему.",
+100,"Муслим, 2692"]
+],
+"После намаза":[
+["Субханаллах","سُبْحَانَ اللَّهِ",
+"Пречист Аллах.",33,"Муслим, 597"],
+["Альхамдулиллях","الْحَمْدُ لِلَّهِ",
+"Хвала Аллаху.",33,"Муслим, 597"],
+["Аллаху Акбар","اللَّهُ أَكْبَرُ",
+"Аллах Велик.",33,"Муслим, 597"],
+["Завершающее поминание",
+"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+"Нет божества, достойного поклонения, кроме Аллаха, Единого, у Которого нет сотоварища. Ему принадлежит власть и хвала, и Он над всякой вещью мощен.",
+1,"Муслим, 597"]
+],
+"Перед сном":[
+["Субханаллах","سُبْحَانَ اللَّهِ",
+"Пречист Аллах.",33,"Бухари, 6318"],
+["Альхамдулиллях","الْحَمْدُ لِلَّهِ",
+"Хвала Аллаху.",33,"Бухари, 6318"],
+["Аллаху Акбар","اللَّهُ أَكْبَرُ",
+"Аллах Велик.",34,"Бухари, 6318"]
+]
 };
 
-let section = "Утренние";
+const $=id=>document.getElementById(id);
+let section="Утренние";
 
-function dateKey() {
-  const d = new Date();
-  return [d.getFullYear(), d.getMonth()+1,
-          d.getDate()].join("-");
+function dateKey(d=new Date()){
+return d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
 }
 
-let day = dateKey();
-let saved = {};
-
-function load() {
-  try {
-    saved = JSON.parse(
-      localStorage.getItem("azkar-" + day)
-    ) || {};
-  } catch(e) { saved = {}; }
+function read(key){
+try{return JSON.parse(localStorage.getItem(key))||{}}
+catch(e){return {}}
 }
 
-function save() {
-  try {
-    localStorage.setItem(
-      "azkar-" + day, JSON.stringify(saved)
-    );
-  } catch(e) {}
+let records=read("azkar-history-v2");
+let today=dateKey();
+
+function current(){
+if(!records[today]){
+const d=new Date();
+const oldKey="azkar-"+[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
+records[today]={counts:read(oldKey),finished:false};
+}
+return records[today];
 }
 
-function render() {
-  if (day !== dateKey()) {
-    day = dateKey();
-    load();
-  }
-
-  const menu = document.getElementById("menu");
-  menu.innerHTML = "";
-
-  Object.keys(data).forEach(name => {
-    const b = document.createElement("button");
-    b.textContent = name;
-    if (name === section) b.className = "active";
-    b.onclick = () => {
-      section = name;
-      render();
-    };
-    menu.appendChild(b);
-  });
-
-  document.getElementById("heading")
-    .textContent = section + " азкары";
-
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  let completed = 0;
-
-  data[section].forEach((item, i) => {
-    const key = section + "-" + i;
-    const count = saved[key] || 0;
-    const done = count >= item[3];
-    if (done) completed++;
-
-    const card = document.createElement("article");
-    card.className = done ? "card done" : "card";
-
-    card.innerHTML = `
-      <h3>${item[0]}</h3>
-      <p class="arabic" lang="ar" dir="rtl">${item[1]}</p>
-      <p>${item[2]}</p>
-      <small>Источник: ${item[4]}</small>
-      <p>Повторений: ${count} / ${item[3]}</p>
-    `;
-
-    const btn = document.createElement("button");
-    btn.textContent = done
-      ? "✓ Прочитано"
-      : "Прочитал +1";
-    btn.disabled = done;
-
-    btn.onclick = () => {
-      if (day !== dateKey()) {
-        render();
-        return;
-      }
-      saved[key] = Math.min(count + 1, item[3]);
-      save();
-      render();
-    };
-
-    card.appendChild(btn);
-    list.appendChild(card);
-  });
-
-  const total = data[section].length;
-  document.getElementById("status").textContent =
-    "Прочитано: " + completed + " из " + total;
-
-  document.getElementById("progress").value =
-    completed / total * 100;
+function save(){
+try{
+localStorage.setItem("azkar-history-v2",JSON.stringify(records));
+return true;
+}catch(e){
+alert("Не удалось сохранить историю в браузере.");
+return false;
+}
 }
 
-document.getElementById("reset").onclick = () => {
-  if (confirm("Обнулить прогресс этого раздела?")) {
-    data[section].forEach((item, i) => {
-      delete saved[section + "-" + i];
-    });
-    save();
-    render();
-  }
-};
+function render(){
+today=dateKey();
+const record=current();
+$("date").textContent=new Date().toLocaleDateString("ru-RU");
 
-load();
+let total=0,done=0;
+Object.keys(data).forEach(name=>{
+data[name].forEach((item,i)=>{
+total++;
+if((record.counts[name+"-"+i]||0)>=item[3])done++;
+});
+});
+
+const percent=Math.round(done/total*100);
+$("percent").textContent=percent+"%";
+$("progress").value=percent;
+$("status").textContent="Прочитано "+done+" из "+total;
+$("finish").disabled=done!==total||record.finished;
+$("finish").textContent=record.finished?
+"✓ День завершён":
+"✓ Подтверждаю прочтение всех азкаров";
+
+$("message").textContent=record.finished?
+"Альхамдулиллях! День отмечен в истории.":
+"Завершите все разделы, чтобы подтвердить день.";
+
+$("menu").innerHTML="";
+Object.keys(data).forEach(name=>{
+const b=document.createElement("button");
+b.textContent=name;
+if(name===section)b.className="active";
+b.onclick=()=>{section=name;render()};
+$("menu").appendChild(b);
+});
+
+$("heading").textContent=section;
+$("list").innerHTML="";
+
+data[section].forEach((item,i)=>{
+const key=section+"-"+i;
+const count=Math.min(record.counts[key]||0,item[3]);
+const complete=count>=item[3];
+const card=document.createElement("article");
+card.className=complete?"card done":"card";
+card.innerHTML=`
+<h3>${complete?"✓ ":""}${item[0]}</h3>
+<p class="arabic" lang="ar" dir="rtl">${item[1]}</p>
+<p>${item[2]}</p>
+<small>Источник: ${item[4]}</small>
+<p>Повторений: ${count} / ${item[3]}</p>`;
+
+const b=document.createElement("button");
+b.className="full";
+b.textContent=complete?"✓ Прочитано":"Прочитал +1";
+b.disabled=complete;
+b.onclick=()=>{
+if(today!==dateKey()){render();return}
+record.counts[key]=Math.min(count+1,item[3]);
+save();
 render();
-setInterval(() => {
-  if (day !== dateKey()) render();
-}, 30000);
+};
+card.appendChild(b);
+
+if(!complete){
+const check=document.createElement("button");
+check.className="full";
+check.textContent="✓ Все повторения прочитаны";
+check.onclick=()=>{
+if(today!==dateKey()){render();return}
+if(confirm("Вы прочитали все "+item[3]+" повторений?")){
+record.counts[key]=item[3];
+save();
+render();
+}
+};
+card.appendChild(check);
+}
+$("list").appendChild(card);
+});
+renderHistory();
+}
+
+$("finish").onclick=()=>{
+if(today!==dateKey()){render();return}
+const r=current();
+const all=Object.keys(data).every(name=>
+data[name].every((item,i)=>
+(r.counts[name+"-"+i]||0)>=item[3]));
+if(!all)return;
+r.finished=true;
+if(!save())r.finished=false;
+render();
+};
+
+function renderHistory(){
+const dates=Object.keys(records)
+.filter(k=>records[k].finished).sort();
+
+$("total").textContent=dates.length;
+
+let streak=0;
+let d=new Date();
+if(!records[dateKey(d)]?.finished){
+d.setDate(d.getDate()-1);
+}
+while(records[dateKey(d)]?.finished){
+streak++;
+d.setDate(d.getDate()-1);
+}
+$("streak").textContent=streak;
+
+const now=new Date();
+$("month").textContent=now.toLocaleDateString(
+"ru-RU",{month:"long",year:"numeric"});
+
+const cal=$("calendar");
+cal.innerHTML="";
+["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(n=>{
+const el=document.createElement("small");
+el.textContent=n;
+cal.appendChild(el);
+});
+
+const y=now.getFullYear(),m=now.getMonth();
+const offset=(new Date(y,m,1).getDay()+6)%7;
+for(let i=0;i<offset;i++){
+cal.appendChild(document.createElement("div"));
+}
+
+const days=new Date(y,m+1,0).getDate();
+for(let i=1;i<=days;i++){
+const key=dateKey(new Date(y,m,i));
+const el=document.createElement("div");
+el.className="day";
+if(records[key]?.finished)el.classList.add("completed");
+if(key===today)el.classList.add("today");
+el.textContent=i+(records[key]?.finished?" ✓":"");
+cal.appendChild(el);
+}
+
+$("history").innerHTML="";
+if(!dates.length){
+$("history").textContent="Пока нет завершённых дней.";
+}
+dates.slice().reverse().forEach((key,i)=>{
+const el=document.createElement("div");
+el.className="history";
+el.textContent="✓ "+(dates.length-i)+"-й завершённый день — "+
+key.split("-").reverse().join(".");
+$("history").appendChild(el);
+});
+}
+
+render();
+setInterval(()=>{
+if(today!==dateKey())render();
+},10000);
 </script>
 </body>
 </html>
+
