@@ -2,6 +2,20 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#174d3b;font:18px/1.6 Arial,sans-serif}header{background:#174d3b;color:#f5e5bb;text-align:center;padding:14px 12px}h1{margin:8px 0}main{max-width:740px;margin:auto;padding:16px}nav{display:flex;gap:8px}button{border:0;border-radius:12px;background:#174d3b;color:white;padding:14px;font:inherit;cursor:pointer}nav button{flex:1}button.active{background:#896b32}button:disabled{opacity:.5}.card{background:white;border:2px solid transparent;border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.done{background:#dcefe1;border-color:#40845c}h3{margin:0 0 10px}.arabic{font-size:29px;line-height:2;direction:rtl;text-align:right}label{display:flex;align-items:center;gap:12px;padding:12px;background:#174d3b0d;border-radius:10px;font-weight:bold}input{width:26px;height:26px;accent-color:#174d3b}progress{width:100%;accent-color:#174d3b}#finish{width:100%}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:8px 2px;border-bottom:1px solid #ddd}small{color:#53675d}
 
 .calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}#total{font-weight:bold;font-size:15px}
+ 
+.counter{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px auto}
+.counter button{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.dial{position:relative;display:grid;place-content:center;width:146px;height:146px;border-radius:50%;background:#174d3b;box-shadow:0 5px 12px #174d3b30;line-height:1.2}
+.dial svg{position:absolute;inset:5px;width:calc(100% - 10px);transform:rotate(-90deg);fill:none;stroke:#ffffff30;stroke-width:5}
+.dial .arc{stroke:#f6d58e;stroke-linecap:round;transition:stroke-dashoffset .15s}
+.dial strong{font-size:44px;font-variant-numeric:tabular-nums}
+.dial small{font-size:16px;color:#f5e5bb}
+.dial:active{transform:scale(.97)}
+.dial:disabled{opacity:1;background:#23764b;cursor:default}
+.undo{width:46px;height:46px;padding:0;border-radius:50%;background:#e8efe9;color:#174d3b;font-weight:bold}
+.counter:after{content:"";width:46px}
+@media(max-width:350px){.counter{gap:6px}.counter:after{display:none}}
+@media(prefers-reduced-motion:reduce){.dial .arc{transition:none}}
 </style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>Мои азкары</h1></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card"><strong id="heading"></strong><div id="date"></div><div id="status"></div><progress id="progress"></progress></section><div id="list"></div><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
@@ -26,7 +40,53 @@ let category='morning',data={};const key='azkar_custom_v2';const $=id=>document.
 function day(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function state(){data[day()]??={morning:{checked:{},finished:false},evening:{checked:{},finished:false}};return data[day()][category]}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch(e){alert('Не удалось сохранить историю в браузере.')}}
-function render(){const s=state(),list=lists[category],n=list.filter((a,i)=>s.checked[i]).length;if(s.finished!==(n===list.length)){s.finished=n===list.length;save();} $('morning').classList.toggle('active',category==='morning');$('evening').classList.toggle('active',category==='evening');$('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';$('date').textContent=new Date().toLocaleDateString('ru-RU');$('status').textContent=`Прочитано: ${n} из ${list.length}`;$('progress').max=list.length||1;$('progress').value=n;$('list').innerHTML=list.length?list.map((a,i)=>`<article class="card ${s.checked[i]?'done':''}"><h3>${i+1}. ${a[0]}</h3><div class="arabic" lang="ar">${a[1]}</div>${a[2]?`<p>${a[2]}</p>`:''}<p><b>Перевод смысла:</b> ${a[3]}</p>${a[4]===null?'':`<p><b>Читать: ${a[4]} ${a[4]===3?'раза':'раз'}</b></p>`}<label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label></article>`).join(''):'<p class="card">Вечерний список ещё не добавлен.</p>';$('list').querySelectorAll('input').forEach(el=>el.onchange=()=>{state().checked[el.dataset.i]=el.checked;state().finished=list.every((a,i)=>state().checked[i]);save();render()});$('finish').textContent=s.finished?'✓ Все азкары прочитаны!':'';renderCalendar()}
+function counter(a,i,s){
+  const goal=a[4]??1;
+  const count=s.checked[i]?goal:(s.counts?.[i]??0);
+  return `<div class="counter">
+    <button class="undo" aria-label="Убрать одно повторение" ${count?'':'disabled'}>−1</button>
+    <button class="dial" aria-label="Засчитать повторение, ${count} из ${goal}" ${count===goal?'disabled':''}>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46"/>
+        <circle class="arc" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-count*100/goal}" opacity="${count?1:0}"/>
+      </svg>
+      <strong>${count}</strong><small>${count===goal?'✓ Готово':'из '+goal}</small>
+    </button>
+  </div>`;
+}
+function bindCounter(el){
+  const i=Number(el.dataset.i), goal=lists[category][i][4]??1;
+  const card=el.closest('article'), dial=card.querySelector('.dial'), undo=card.querySelector('.undo');
+  function change(delta){
+    const s=state();
+    s.counts??={};
+    const old=s.checked[i]?goal:(s.counts[i]??0);
+    const count=Math.max(0,Math.min(goal,delta===0?(el.checked?goal:0):old+delta));
+    s.counts[i]=count;
+    s.checked[i]=el.checked=count===goal;
+    card.classList.toggle('done',el.checked);
+    el.nextSibling.textContent=el.checked?'✓ Прочитано':'Я прочитал';
+    dial.disabled=el.checked;
+    undo.disabled=!count;
+    dial.querySelector('strong').textContent=count;
+    dial.querySelector('small').textContent=el.checked?'✓ Готово':'из '+goal;
+    dial.setAttribute('aria-label',`Засчитать повторение, ${count} из ${goal}`);
+    const arc=dial.querySelector('.arc');
+    arc.setAttribute('stroke-dashoffset',100-count*100/goal);
+    arc.setAttribute('opacity',count?1:0);
+    const n=lists[category].filter((a,j)=>s.checked[j]).length;
+    $('progress').value=n;
+    $('status').textContent=`Прочитано: ${n} из ${lists[category].length}`;
+    s.finished=n===lists[category].length;
+    $('finish').textContent=s.finished?'✓ Все азкары прочитаны!':'';
+    save();
+    if(el.checked||old===goal)renderCalendar();
+  }
+  dial.onclick=()=>change(1);
+  undo.onclick=()=>change(-1);
+  el.onchange=()=>change(0);
+}
+function render(){const s=state(),list=lists[category],n=list.filter((a,i)=>s.checked[i]).length;if(s.finished!==(n===list.length)){s.finished=n===list.length;save();} $('morning').classList.toggle('active',category==='morning');$('evening').classList.toggle('active',category==='evening');$('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';$('date').textContent=new Date().toLocaleDateString('ru-RU');$('status').textContent=`Прочитано: ${n} из ${list.length}`;$('progress').max=list.length||1;$('progress').value=n;$('list').innerHTML=list.length?list.map((a,i)=>`<article class="card ${s.checked[i]?'done':''}"><h3>${i+1}. ${a[0]}</h3><div class="arabic" lang="ar">${a[1]}</div>${a[2]?`<p>${a[2]}</p>`:''}<p><b>Перевод смысла:</b> ${a[3]}</p>${counter(a,i,s)}<label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label></article>`).join(''):'<p class="card">Вечерний список ещё не добавлен.</p>';$('list').querySelectorAll('input').forEach(bindCounter);$('finish').textContent=s.finished?'✓ Все азкары прочитаны!':'';renderCalendar()}
 let monthView=new Date();monthView.setDate(1);
 function renderCalendar(){
 const y=monthView.getFullYear(),m=monthView.getMonth();
