@@ -102,6 +102,12 @@ details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 .readRow a,#installApp{color:var(--link);font-weight:600;text-decoration:none}
 #installApp{background:transparent;padding:0;text-align:left}
 details:not(.translation) p{white-space:pre-wrap}
+#metricsSettings{display:block;margin:6px auto 0;background:transparent;color:var(--muted);font-size:13px}
+#metricsChoice{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:5;width:min(100%,680px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0001;max-height:45vh;overflow:auto}
+#metricsChoice p{font-size:14px;line-height:1.4;margin:0 0 10px}
+#metricsChoice div{display:flex;gap:10px;flex-wrap:wrap}
+#metricsChoice button{flex:1;font-size:14px}
+main:has(#metricsChoice:not([hidden])){padding-bottom:calc(180px + env(safe-area-inset-bottom))}
 </style></head><body><header><div class="bar"><a id="jump" href="#calendar" aria-label="Календарь чтения"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg></a><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><div class="readRow"><div id="status" role="status"></div><a class="calendar-link" href="#calendar">Календарь</a></div><progress id="progress" aria-label="Прогресс чтения" value="0" max="16"></progress>
 <dialog id="installHelp" aria-labelledby="appTitle">
 <div class="appTitle"><img width="52" height="52" src="./icon-192.png" alt=""><h2 id="appTitle">Мои азкары</h2></div>
@@ -110,7 +116,44 @@ details:not(.translation) p{white-space:pre-wrap}
 <details id="chromeHelp"><summary>Android и компьютер</summary><p>Откройте сайт в Chrome. В меню ⋮ выберите «Установить и создать ярлык» → «Установить». В некоторых версиях пункт называется «Добавить на главный экран». На компьютере можно нажать значок установки в адресной строке.</p></details>
 <button id="nativeInstall" hidden>Установить приложение</button></div><details id="backup"><summary>Резервная копия</summary><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p></details>
 <button id="closeHelp">Закрыть</button></dialog>
-<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><p id="closing">Да убережёт тебя Аллах от всего зла.</p><section class="card" id="calendar"><h2>История чтения</h2><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><div class="readRow"><button id="installApp" aria-haspopup="dialog">Установка и резервная копия</button><a href="#jump">Наверх ↑</a></div></main><script>
+<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><p id="closing">Да убережёт тебя Аллах от всего зла.</p><section class="card" id="calendar"><h2>История чтения</h2><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><div class="readRow"><button id="installApp" aria-haspopup="dialog">Установка и резервная копия</button><a href="#jump">Наверх ↑</a></div><button id="metricsSettings" type="button" aria-controls="metricsChoice">Настройки статистики</button>
+<aside id="metricsChoice" hidden aria-label="Статистика посещений">
+<p>Разрешить Яндекс Метрике использовать cookie для подсчёта посетителей? Ваши отметки чтения останутся на устройстве.</p>
+<div><button id="metricsNo">Отказаться</button><button id="metricsYes">Разрешить</button></div>
+</aside>
+<script>(()=>{
+ const key='azkar_metrics_consent';
+ const panel=document.getElementById('metricsChoice');
+ const settings=document.getElementById('metricsSettings');
+ let active=false,choice=null;
+ try{choice=localStorage.getItem(key)}catch{}
+ function start(){
+  if(active||choice!=='yes')return;
+  active=true;
+  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+  window.ym.l=Date.now();
+  if(!document.getElementById('ymTag')){
+  const tag=document.createElement('script');
+  tag.id='ymTag';
+  tag.async=true;
+  tag.src='https://mc.yandex.ru/metrika/tag.js?id=115262256';
+  document.head.appendChild(tag);
+  }
+  window.ym(115262256,'init',{ssr:true,webvisor:false,clickmap:false,trackLinks:false,accurateTrackBounce:false,sendTitle:false});
+ }
+ function choose(value){
+  choice=value;
+  try{localStorage.setItem(key,value)}catch{}
+  panel.hidden=true;
+  if(choice==='yes')start();
+  else if(active){window.ym(115262256,'destruct');active=false}
+ }
+ settings.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};
+ document.getElementById('metricsYes').onclick=()=>choose('yes');
+ document.getElementById('metricsNo').onclick=()=>choose('no');
+ panel.hidden=choice==='yes'||choice==='no';
+ start();
+})();</script></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
