@@ -90,7 +90,7 @@ details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 #installHelp p{font:15px/1.5 system-ui,sans-serif;margin:6px 0 12px}
 #nativeInstall,#closeHelp{width:100%}
 #closeHelp{margin-top:5px}
-.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}#total{font-weight:bold;font-size:15px}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}
  
 
 .dark .calday.today{outline-color:var(--accent)}
@@ -110,7 +110,7 @@ details:not(.translation) p{white-space:pre-wrap}
 <details id="chromeHelp"><summary>Android и компьютер</summary><p>Откройте сайт в Chrome. В меню ⋮ выберите «Установить и создать ярлык» → «Установить». В некоторых версиях пункт называется «Добавить на главный экран». На компьютере можно нажать значок установки в адресной строке.</p></details>
 <button id="nativeInstall" hidden>Установить приложение</button></div><details id="backup"><summary>Резервная копия</summary><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p></details>
 <button id="closeHelp">Закрыть</button></dialog>
-<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><p id="closing">Да убережёт тебя Аллах от всего зла.</p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><div class="readRow"><button id="installApp" aria-haspopup="dialog">Установка и резервная копия</button><a href="#jump">Наверх ↑</a></div></main><script>
+<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><p id="closing">Да убережёт тебя Аллах от всего зла.</p><section class="card" id="calendar"><h2>История чтения</h2><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><div class="readRow"><button id="installApp" aria-haspopup="dialog">Установка и резервная копия</button><a href="#jump">Наверх ↑</a></div></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -327,17 +327,14 @@ const y=monthView.getFullYear(),m=monthView.getMonth();
 $('month').textContent=monthView.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
 let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="weekday">${x}</div>`).join('');
 html+='<div></div>'.repeat((new Date(y,m,1).getDay()+6)%7);
-let full=0;
 for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
 const k=`${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
 const a=!!data[k]?.morning?.finished,b=!!data[k]?.evening?.finished;
-if(a&&b)full++;
 const status=a&&b?'both':a?'am':b?'pm':'';
 const desc=a&&b?'Утро и вечер':a?'Только утро':b?'Только вечер':'Не завершено';
 html+=`<div class="calday ${status} ${k===day()?'today':''} ${k>day()?'future':''}" aria-label="${i}: ${desc}" title="${desc}">${i}</div>`;
 }
 $('history').innerHTML=html;
-$('total').textContent='Завершено дней за месяц: '+full;
 }
 $('prev').onclick=()=>{monthView.setMonth(monthView.getMonth()-1);renderCalendar()};
 $('next').onclick=()=>{monthView.setMonth(monthView.getMonth()+1);renderCalendar()};
