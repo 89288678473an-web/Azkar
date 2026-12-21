@@ -32,25 +32,36 @@
 .meta a{color:white;text-underline-offset:4px;line-height:1.9}
 #reader aside{font-size:15px;color:#ccc;margin-bottom:16px}
 #reader label{background:#222225;font-size:16px}#reader input{accent-color:#249dea}
-#reader .done{border:0;background:transparent}
-.dock{position:sticky;bottom:0;background:#121213f7;padding:8px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;border-top:1px solid #303034}
-.counter{margin:0 auto 8px;flex-direction:row-reverse;justify-content:flex-end}
-.counter:after{display:none}
-.dial,.dial:disabled{background:#1079bd;width:82px;height:82px;box-shadow:none}
-.dial strong{font-size:28px}.dial small{font-size:12px;color:white}.dial .arc{stroke:white}
-.undo{background:#29292c;color:white}
-#numbers{display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none}
-#numbers button{flex:none;padding:0;width:44px;height:50px;border-radius:5px;color:#bbb;background:#202023}
-#numbers button.read{box-shadow:inset 0 -4px #75dab0;color:#aff2d5}
-#numbers button[aria-current=true]{background:#1079bd;color:white}
-#reader button:focus-visible{outline:2px solid white;outline-offset:-3px}
-#reader :is(label,summary,a,button){scroll-margin-bottom:180px}
+#reader .done{background:transparent}
 #status{display:inline-block;margin-right:14px}
 #jump{color:#174d3b;font-size:16px}
 #backup button{margin:4px 4px 4px 0;font-size:16px;padding:12px}
 #backup p{font-size:15px}
-@media(max-height:520px){.dock{position:static}}
-</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>Мои азкары</h1></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" style="color:inherit">Вернуться к чтению ↑</a></section></main><script>
+
+:root{color-scheme:light;--surface:white;--ink:#17231f;--muted:#55605b;--accent:#15543e;--line:#d8e1de;--soft:#eef5f2;--link:#075d92}
+:root.dark{color-scheme:dark;--surface:#000;--ink:#f5f5f5;--muted:#bcbec4;--accent:#95e0c3;--line:#343438;--soft:#1a1b1d;--link:#92d2ff}
+body,#reader,.card{background:var(--surface);color:var(--ink)}
+.dark header{background:#000;border-bottom:1px solid var(--line)}
+#theme{background:transparent;color:inherit;border:1px solid currentColor;padding:7px 18px;font-size:16px;border-radius:30px}
+.card{border:1px solid var(--line)}
+#reader{border-radius:0;overflow:visible}
+#reader article{padding:24px clamp(2px,2vw,16px);scroll-margin-top:10px}
+#reader article+article{border-top:5px solid var(--soft)}
+#reader h3{color:var(--accent);font-size:21px;margin-bottom:16px}
+#reader details,.meta{border-color:var(--line)}
+#reader summary,.meta span,#reader aside,.weekday,small{color:var(--muted)}
+#reader label,.undo{background:var(--soft);color:var(--ink)}
+#reader .done label{color:var(--accent)}
+.meta a,#jump,#continue,.back{color:var(--link)}
+.dark .calday.today{outline-color:var(--accent)}
+.dark progress{accent-color:var(--accent)}
+.counter{margin:18px auto 0}
+.dial{width:98px;height:98px;background:#096fae}
+.dial strong{font-size:32px}.dial small{font-size:14px;color:white}.dial .arc{stroke:white}
+.dial:disabled{background:#196245}
+@media(max-width:390px){nav button{padding:12px 4px;font-size:16px}}
+
+</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>Мои азкары</h1><button id="theme">☾ Чёрный фон</button></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -155,7 +166,7 @@ $('file').onchange=async e=>{
    }
   }
   if(!confirm('Объединить копию с историей? Сохранятся все отметки и наибольшее число повторений за каждый день.'))return;
-  data=next;resume();render();$('notice').textContent=save()?'История восстановлена.':'Копия открыта только до закрытия страницы.'
+  data=next;render();$('notice').textContent=save()?'История восстановлена.':'Копия открыта только до закрытия страницы.'
  }catch{$('notice').textContent='Не удалось прочитать копию. Выберите файл azkar в формате JSON.'}
 };
 $('persist').onclick=async()=>{
@@ -213,44 +224,47 @@ function link(id){
  const q=id.startsWith('q'),[book,num]=id.split(':');
  return `<a target="_blank" rel="noopener noreferrer" href="${q?'https://quran.com/'+id.slice(1).replace(':','/'):'https://sunnah.com/'+id}">${q?'Коран '+id.slice(1):names[book]+' № '+num}</a>`;
 }
-const current={morning:0,evening:0};
-function resume(){
- for(const c of ['morning','evening']){
-  const s=data[day()]?.[c],ids=order(lists[c]);
-  const partial=ids.findIndex(i=>s?.counts?.[i]>0&&!s.checked[i]);
-  current[c]=partial>=0?partial:Math.max(0,ids.findIndex(i=>!s?.checked[i]));
- }
+const themeKey='azkar_theme';
+function setTheme(dark){
+ document.documentElement.classList.toggle('dark',dark);
+ $('theme').textContent=dark?'☀ Белый фон':'☾ Чёрный фон';
 }
+let dark=false;
+try{dark=localStorage.getItem(themeKey)==='dark'}catch{}
+setTheme(dark);
+$('theme').onclick=()=>{
+ const next=!document.documentElement.classList.contains('dark');
+ setTheme(next);
+ try{localStorage.setItem(themeKey,next?'dark':'light')}catch{}
+};
 function order(list){return [0,1,2,3,list.length-2,list.length-1,...list.slice(4,-2).map((_,i)=>i+4)]}
 function summary(){
  const s=state(),list=lists[category],n=list.filter((_,i)=>s.checked[i]).length;
  $('status').textContent='Прочитано: '+n+' из '+list.length;
  $('progress').max=list.length;$('progress').value=n;
  $('finish').textContent=n===list.length?'✓ Все азкары прочитаны!':s.legacy?'Отметка за прежний список сохранена.':'';
- $('numbers').querySelectorAll('button').forEach((btn,j)=>btn.classList.toggle('read',!!s.checked[order(list)[j]]));
+ const ids=order(list),partial=ids.find(i=>s.counts?.[i]&&!s.checked[i]);
+ const next=partial??ids.find(i=>!s.checked[i]);
+ $('continue').hidden=next===undefined||next===0;
+ $('continue').href='#azkar-'+next;
  renderCalendar()
 }
-function choose(j){
- current[category]=j;render();$('reader').scrollIntoView({block:'start'});
-}
 function render(){
- const s=state(),list=lists[category],positions=order(list),j=current[category],i=positions[j],a=list[i];
+ const s=state(),list=lists[category],positions=order(list);
  if(s.finished&&s.checked[list.length-1]===undefined&&s.checked[list.length-2]===undefined)s.legacy=true;
  for(const c of ['morning','evening'])$(c).classList.toggle('active',category===c);
  $('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';
  $('date').textContent=new Date().toLocaleDateString('ru-RU');
- $('list').innerHTML=`<article class="${s.checked[i]?'done':''}">
- <h3>${j+1}. ${a[0]}</h3>
+ $('list').innerHTML=positions.map(i=>{const a=list[i];return `<article id="azkar-${i}" class="${s.checked[i]?'done':''}">
+ <h3>${a[0]}</h3>
  <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
  <details open><summary>Перевод смысла</summary><p>${a[3]}</p></details>
  <details open><summary>Транскрипция</summary><p>${a[2]}</p></details>
  <div class="meta"><div><span>Повторения</span>${a[4]??1}</div><div><span>Источники</span>${a[5].map(link).join('<br>')}</div></div>
  ${a[6]?'<aside>'+a[6]+'</aside>':''}
  <label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
- <div class="dock">${counter(a,i,s)}<div id="numbers" aria-label="Выбор азкара">${positions.map((id,k)=>`<button aria-label="${k+1}. ${list[id][0]}" aria-current="${k===j}">${k+1}</button>`).join('')}</div></div></article>`;
- bindCounter($('list').querySelector('input'));
- $('numbers').querySelectorAll('button').forEach((btn,k)=>btn.onclick=()=>choose(k));
- const row=$('numbers'),active=row.children[j];row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2;
+ ${counter(a,i,s)}</article>`}).join('');
+ $('list').querySelectorAll('input').forEach(bindCounter);
  summary()
 }
 let monthView=new Date();monthView.setDate(1);
@@ -274,5 +288,5 @@ $('total').textContent='Завершено дней за месяц: '+full;
 $('prev').onclick=()=>{monthView.setMonth(monthView.getMonth()-1);renderCalendar()};
 $('next').onclick=()=>{monthView.setMonth(monthView.getMonth()+1);renderCalendar()};
 
-$('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();setInterval(()=>{if(last!==day()){last=day();resume();render()}},1000);resume();render();
+$('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();setInterval(()=>{if(last!==day()){last=day();render()}},1000);render();
 </script></body></html>
