@@ -5,10 +5,11 @@
 body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 header{text-align:center;background:linear-gradient(120deg,#0d4036,#145647);color:#fff;padding:12px 14px 14px;font-size:13px}
 .dark header{background:#000;border-bottom:1px solid var(--line)}
-header .arabic{color:#f5dcab;font-size:23px;line-height:1.75;direction:rtl}
+#hijri{display:block;color:#f5dcab;font-size:clamp(13px,3.7vw,15px);line-height:1.4;margin-bottom:3px}
 h1{font:600 24px/1.3 Georgia,serif;margin:0}
-header .bar{max-width:680px;margin:9px auto 0;border-top:1px solid #ffffff36;padding-top:10px}
-.bar,.title,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header .bar{max-width:680px;margin:auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.heading{grid-column:2}
+.title,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 button{border:0;border-radius:12px;background:#155a48;color:white;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:disabled{opacity:.5;cursor:default}
 #theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:#f5dcab}
@@ -67,7 +68,7 @@ input{width:20px;height:20px;margin:0;accent-color:#17674e}
 #backup button{margin:4px 4px 4px 0;font-size:15px;padding:10px}
 #backup p{font-size:15px}
 @media(max-width:350px){.counter{gap:6px}nav button{font-size:14px}h1{font-size:21px}}
-</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="bar"><h1>Мои азкары</h1><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
+</style></head><body><header><div class="bar"><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -163,6 +164,40 @@ $('persist').onclick=async()=>{
  try{ok=await navigator.storage.persist()}catch{}
  $('notice').textContent=ok?'Браузер защитил данные от автоматической очистки. Сохраняйте копии и дальше.':'Браузер не подтвердил защиту. Сохраните копию в файл.'
 };
+const hijriMonths=['мухаррама','сафара','раби аль-авваля','раби ас-сани','джумада аль-уля','джумада ас-сания','раджаба','шаабана','рамадана','шавваля','зуль-када','зуль-хиджа'];
+function hijriText(d,m,y){
+ if(![d,m,y].every(Number.isInteger)||d<1||d>30||m<1||m>12||y<1||y>9999)return '';
+ return d+' '+hijriMonths[m-1]+' '+y+' г. х.';
+}
+function localHijri(date){
+ for(const calendar of ['islamic-umalqura','islamic-civil']){
+  try{
+   const fmt=new Intl.DateTimeFormat('en-u-ca-'+calendar,{day:'numeric',month:'numeric',year:'numeric'});
+   if(fmt.resolvedOptions().calendar!==calendar)continue;
+   const parts=Object.fromEntries(fmt.formatToParts(date).map(p=>[p.type,+p.value]));
+   return hijriText(parts.day,parts.month,parts.year);
+  }catch{}
+ }
+ return '';
+}
+let hijriDay='';
+async function updateHijri(){
+ const today=day(),el=$('hijri');
+ if(today===hijriDay)return;
+ hijriDay=today;
+ el.dateTime=today;
+ el.textContent=localHijri(new Date(today+'T12:00:00'));
+ const date=today.split('-').reverse().join('-');
+ try{
+  const res=await fetch('https://api.aladhan.com/v1/gToH/'+date+'?calendarMethod=UAQ',{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)return;
+  const {data:result}=await res.json();
+  if(today!==day()||result.gregorian.date!==date)return;
+  const h=result.hijri;
+  const value=hijriText(+h.day,+h.month.number,+h.year);
+  if(value)el.textContent=value;
+ }catch{}
+}
 function day(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function state(){data[day()]??={morning:{checked:{},finished:false},evening:{checked:{},finished:false}};return data[day()][category]}
 function counter(a,i,s){
@@ -239,6 +274,7 @@ function render(){
  if(s.finished&&s.checked[list.length-1]===undefined&&s.checked[list.length-2]===undefined)s.legacy=true;
  for(const c of ['morning','evening'])$(c).classList.toggle('active',category===c);
  $('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';
+ updateHijri();
  $('date').textContent=new Date().toLocaleDateString('ru-RU');
  $('list').innerHTML=positions.map(i=>{const a=list[i];return `<article id="azkar-${i}" class="${s.checked[i]?'done':''}">
  <div class="title"><h3>${a[0]}</h3><span aria-label="Повторения">× ${a[4]??1}</span></div>
@@ -271,5 +307,10 @@ $('total').textContent='Завершено дней за месяц: '+full;
 $('prev').onclick=()=>{monthView.setMonth(monthView.getMonth()-1);renderCalendar()};
 $('next').onclick=()=>{monthView.setMonth(monthView.getMonth()+1);renderCalendar()};
 
-$('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();setInterval(()=>{if(last!==day()){last=day();render()}},1000);render();
+$('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();
+function checkDate(){if(last!==day()){last=day();render()}}
+setInterval(checkDate,1000);
+document.addEventListener('visibilitychange',checkDate);
+window.addEventListener('pageshow',checkDate);
+render();
 </script></body></html>
