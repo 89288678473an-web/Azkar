@@ -16,7 +16,41 @@
 .counter:after{content:"";width:46px}
 @media(max-width:350px){.counter{gap:6px}.counter:after{display:none}}
 @media(prefers-reduced-motion:reduce){.dial .arc{transition:none}}
-</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>Мои азкары</h1></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card"><strong id="heading"></strong><div id="date"></div><div id="status"></div><progress id="progress"></progress></section><div id="list"></div><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section></main><script>
+
+#reader{background:#121213;color:#fafafa;border-radius:20px;margin:12px 0;scroll-margin-top:8px;overflow:clip}
+#reader article{padding:22px clamp(16px,4vw,36px) 0}
+#reader h3{font-size:17px;color:#88cfff;margin-bottom:24px}
+#reader .arabic{font:clamp(27px,6.6vw,36px)/2.05 "Noto Naskh Arabic","Times New Roman",serif;margin-bottom:26px}
+#reader details,.meta{border-top:1px solid #323235;padding:18px 0}
+#reader summary,.meta span{color:#b4b4ba;font:13px/1.5 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#reader summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+#reader summary:after{content:'⌄';float:right;font-size:20px;line-height:1}
+#reader details[open] summary:after{transform:rotate(180deg)}
+#reader p{font:clamp(20px,4.7vw,24px)/1.62 Georgia,serif;margin:12px 0 0}
+.meta{display:grid;grid-template-columns:37% 1fr;gap:8px;font-size:16px}
+.meta span{display:block;margin-bottom:8px;font-size:12px}
+.meta a{color:white;text-underline-offset:4px;line-height:1.9}
+#reader aside{font-size:15px;color:#ccc;margin-bottom:16px}
+#reader label{background:#222225;font-size:16px}#reader input{accent-color:#249dea}
+#reader .done{border:0;background:transparent}
+.dock{position:sticky;bottom:0;background:#121213f7;padding:8px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;border-top:1px solid #303034}
+.counter{margin:0 auto 8px;flex-direction:row-reverse;justify-content:flex-end}
+.counter:after{display:none}
+.dial,.dial:disabled{background:#1079bd;width:82px;height:82px;box-shadow:none}
+.dial strong{font-size:28px}.dial small{font-size:12px;color:white}.dial .arc{stroke:white}
+.undo{background:#29292c;color:white}
+#numbers{display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none}
+#numbers button{flex:none;padding:0;width:44px;height:50px;border-radius:5px;color:#bbb;background:#202023}
+#numbers button.read{box-shadow:inset 0 -4px #75dab0;color:#aff2d5}
+#numbers button[aria-current=true]{background:#1079bd;color:white}
+#reader button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#reader :is(label,summary,a,button){scroll-margin-bottom:180px}
+#status{display:inline-block;margin-right:14px}
+#jump{color:#174d3b;font-size:16px}
+#backup button{margin:4px 4px 4px 0;font-size:16px;padding:12px}
+#backup p{font-size:15px}
+@media(max-height:520px){.dock{position:static}}
+</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>Мои азкары</h1></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" style="color:inherit">Вернуться к чтению ↑</a></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -35,11 +69,102 @@ const items=[
 ['Алло́х1умма солли 1аля́ Мухьаммадин ва 1аля́ а́ли Мухьаммадин ва саллим','اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ وَسَلِّمْ','','О Аллах, благослови Мухаммада и семью Мухаммада и даруй им мир.',10]
 ];
 // Вечером используется тот же пользовательский список, кроме утренних дуа.
-const lists={morning:items,evening:items.filter((a,i)=>i!==11&&i!==12)};
-let category='morning',data={};const key='azkar_custom_v2';const $=id=>document.getElementById(id);try{data=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+const titles=['Къулха · Аль-Ихляс','Фалякъ · Аль-Фаляк','Ан-Нас','Аят аль-Курси','Прославление Аллаха','Просьба о прощении','Слова единобожия','Упование на Аллаха','Довольство верой','Защита от вреда','Просьба о помощи','Слова прославления','О полезном знании','Благословение Пророку ﷺ'];
+const trans=[
+'Куль хува-Ллаху ахад. Аллаху-с-самад. Лям ялид ва лям юляд. Ва лям якул-ляху куфуван ахад.',
+'Куль а‘узу би-Рабби-ль-фаляк. Мин шарри ма халяк. Ва мин шарри гасикын иза вакаб. Ва мин шарри-н-наффасати фи-ль-‘укад. Ва мин шарри хасидин иза хасад.',
+'Куль а‘узу би-Рабби-н-нас. Малики-н-нас. Иляхи-н-нас. Мин шарри-ль-васваси-ль-ханнас. Аллязи ювасвису фи судури-н-нас. Мина-ль-джиннати ва-н-нас.',
+'Аллаху ля иляха илля Хува-ль-Хайю-ль-Кайюм. Ля та’хузуху синатун ва ля наум. Ляху ма фи-с-самавати ва ма фи-ль-ард. Ман за-ллязи яшфа‘у ‘индаху илля би-изних? Я‘ляму ма байна айдихим ва ма хальфахум. Ва ля юхитуна би-шай’ин мин ‘ильмихи илля би-ма ша’. Васи‘а курсийюху-с-самавати ва-ль-ард. Ва ля я’удуху хифзухума, ва Хува-ль-‘Алийю-ль-‘Азым.'
+];
+const refs=[
+ ...[112,113,114].map(n=>['q'+n,'abudawud:5082']),
+ ['q2:255','hisn:75'],['muslim:2692'],['muslim:2702a'],['muslim:2691'],
+ ['q9:129','abudawud:5081'],['hisn:87','abudawud:5072'],['abudawud:5088'],
+ ['hisn:88'],['muslim:2726a'],['ibnmajah:925'],['q33:56','bukhari:3370','hisn:98']
+];
+const notes={
+ 5:'В хадисе говорится о ста просьбах о прощении за день. Цели для утра и вечера оставлены по вашему списку.',
+ 6:'В хадисе указано сто повторений за день. Здесь счёт ведётся отдельно утром и вечером.',
+ 7:'Текст взят из аята. О семи повторениях передаётся от Абу ад-Дарды. Аль-Альбани считал сообщение у Абу Дауда недостоверным.',
+ 8:'Три повторения указаны в «Крепости мусульманина». Оценки достоверности передач различаются.',
+ 10:'Аль-Хаким, 1/545. Ссылка ведёт на «Крепость мусульманина».',
+ 13:'Здесь приведена краткая форма. У аль-Бухари текст длиннее. Десять повторений указаны в «Крепости мусульманина» для другой краткой формы.'
+};
+items.forEach((a,i)=>{a[2]=trans[i]||a[0];a[0]=titles[i];a.push(refs[i],notes[i])});
+function daily(pm){
+ const time=pm?'هَذِهِ اللَّيْلَةِ':'هَذَا الْيَوْمِ', after=pm?'بَعْدَهَا':'بَعْدَهُ';
+ const t=pm?'ха̄зихи-л-ляйляти':'ха̄за-ль-яуми', b=pm?'ба‘даха̄':'ба‘даху';
+ const period=pm?'этой ночи':'этого дня', pron=pm?'неё':'него';
+ return [pm?'Вечерняя дуа':'Утренняя дуа',
+ `${pm?'أَمْسَيْنَا وَأَمْسَى':'أَصْبَحْنَا وَأَصْبَحَ'} الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ${time} وَخَيْرَ مَا ${after}، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي ${time} وَشَرِّ مَا ${after}، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ`,
+ `${pm?'Амсайна̄ ва амса':'Асбах̣на̄ ва асбах̣а'}-ль-мульку лилля̄хи, ва-ль-х̣амду лилля̄хи. Ля̄ иля̄ха илля-Лла̄ху вах̣даху ля̄ шарӣка ляху, ляху-ль-мульку ва ляху-ль-х̣амду ва хува ‘аля̄ кулли шай’ин к̣адӣр. Рабби ас’алюка хайра ма̄ фӣ ${t} ва хайра ма̄ ${b}, ва а‘ӯзу бика мин шарри ма̄ фӣ ${t} ва шарри ма̄ ${b}. Рабби а‘ӯзу бика мина-ль-касали ва сӯ’и-ль-кибар. Рабби а‘ӯзу бика мин ‘аза̄бин фи-н-на̄ри ва ‘аза̄бин фи-ль-к̣абр.`,
+ `Мы дожили до ${pm?'вечера':'утра'}, и вся власть ${pm?'этим вечером':'этим утром'} принадлежит Аллаху. Хвала Аллаху! Нет божества, достойного поклонения, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть, Ему хвала, и Он властен над всякой вещью. Господь мой, прошу Тебя о благе ${period} и о благе того, что будет после ${pron}. Прибегаю к Твоей защите от зла ${period} и от зла того, что будет после ${pron}. Господь мой, ищу у Тебя защиты от лени и тягот старости. Господь мой, ищу у Тебя защиты от мучений в Огне и мучений в могиле.`,1,['muslim:2723b','hisn:77']];
+}
+const forgiveness=['Саййид аль-истигфар',
+'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+'Алла̄хумма анта раббӣ, ля̄ иля̄ха илля̄ анта. Халяк̣танӣ ва ана̄ ‘абдука, ва ана̄ ‘аля̄ ‘ахдика ва ва‘дика ма-стат̣а‘ту. А‘ӯзу бика мин шарри ма̄ с̣ана‘ту. Абӯ’у ляка би-ни‘матика ‘аляйя ва абӯ’у би-занбӣ, фагфир лӣ, фа-иннаху ля̄ ягфиру-з-зунӯба илля̄ ант.',
+'О Аллах, Ты — мой Господь. Нет божества, достойного поклонения, кроме Тебя. Ты создал меня, и я — Твой раб. Я верен завету с Тобой и данному Тебе обещанию, насколько мне хватает сил. Прибегаю к Твоей защите от зла того, что я совершил. Признаю дарованную мне Тобой милость и признаю свой грех. Прости же меня, ведь никто, кроме Тебя, не прощает грехи.',1,['bukhari:6306']];
+const lists={morning:[...items,daily(false),forgiveness],evening:[...items.filter((a,i)=>i!==11&&i!==12),daily(true),forgiveness]};
+let category='morning',data={};
+const key='azkar_custom_v2', $=id=>document.getElementById(id);
+function validate(obj){
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error();
+ for(const [date,record] of Object.entries(obj)){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date).toISOString().slice(0,10)!==date)throw Error();
+  for(const c of ['morning','evening']){
+   const v=record[c];
+   if(typeof v.finished!=='boolean'||!v.checked||typeof v.checked!=='object')throw Error();
+   for(const [k,value] of Object.entries(v.checked))if(!/^\d+$/.test(k)||typeof value!=='boolean')throw Error();
+   for(const [k,value] of Object.entries(v.counts||{}))if(!/^\d+$/.test(k)||!Number.isSafeInteger(value)||value<0)throw Error();
+  }
+ }
+ return obj
+}
+let locked=false;
+try{data=validate(JSON.parse(localStorage.getItem(key) || '{}'))}catch(e){locked=true;}
+function warn(){ $('warning').textContent='Браузер не смог открыть или сохранить историю. Скачайте копию перед закрытием страницы.' }
+if(locked)warn();
+function save(){
+ try{if(locked)throw Error();localStorage.setItem(key,JSON.stringify(data));$('warning').textContent='';return true}
+ catch(e){warn();return false}
+}
+window.addEventListener('storage',e=>{
+ if(e.key===key&&e.newValue)try{data=validate(JSON.parse(e.newValue));render()}catch{warn()}
+});
+$('download').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:key,history:data})],{type:'application/json'}));
+ a.download='azkar-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';
+ try{
+  const copy=JSON.parse(await file.text());
+  if(copy.format!==key||!Object.keys(validate(copy.history)).length)throw Error();
+  const next=JSON.parse(JSON.stringify(data));
+  for(const [date,record] of Object.entries(copy.history)){
+   if(!next[date]){next[date]=record;continue}
+   for(const c of ['morning','evening']){
+    const dst=next[date][c],src=record[c];
+    dst.finished ||= src.finished;dst.counts??={};
+    for(const [i,n] of Object.entries(src.counts||{}))dst.counts[i]=Math.max(dst.counts[i]||0,n);
+    for(const [i,yes] of Object.entries(src.checked))if(yes)dst.checked[i]=true;
+    if(src.legacy)dst.legacy=true
+   }
+  }
+  if(!confirm('Объединить копию с историей? Сохранятся все отметки и наибольшее число повторений за каждый день.'))return;
+  data=next;resume();render();$('notice').textContent=save()?'История восстановлена.':'Копия открыта только до закрытия страницы.'
+ }catch{$('notice').textContent='Не удалось прочитать копию. Выберите файл azkar в формате JSON.'}
+};
+$('persist').onclick=async()=>{
+ let ok=false;
+ try{ok=await navigator.storage.persist()}catch{}
+ $('notice').textContent=ok?'Браузер защитил данные от автоматической очистки. Сохраняйте копии и дальше.':'Браузер не подтвердил защиту. Сохраните копию в файл.'
+};
 function day(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function state(){data[day()]??={morning:{checked:{},finished:false},evening:{checked:{},finished:false}};return data[day()][category]}
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch(e){alert('Не удалось сохранить историю в браузере.')}}
 function counter(a,i,s){
   const goal=a[4]??1;
   const count=s.checked[i]?goal:(s.counts?.[i]??0);
@@ -74,19 +199,60 @@ function bindCounter(el){
     const arc=dial.querySelector('.arc');
     arc.setAttribute('stroke-dashoffset',100-count*100/goal);
     arc.setAttribute('opacity',count?1:0);
-    const n=lists[category].filter((a,j)=>s.checked[j]).length;
-    $('progress').value=n;
-    $('status').textContent=`Прочитано: ${n} из ${lists[category].length}`;
-    s.finished=n===lists[category].length;
-    $('finish').textContent=s.finished?'✓ Все азкары прочитаны!':'';
-    save();
-    if(el.checked||old===goal)renderCalendar();
+    if(!el.checked&&i<lists[category].length-2&&old===goal)s.legacy=false;
+    s.finished=!!s.legacy||lists[category].every((_,j)=>s.checked[j]);
+    save();summary();
+
   }
   dial.onclick=()=>change(1);
   undo.onclick=()=>change(-1);
   el.onchange=()=>change(0);
 }
-function render(){const s=state(),list=lists[category],n=list.filter((a,i)=>s.checked[i]).length;if(s.finished!==(n===list.length)){s.finished=n===list.length;save();} $('morning').classList.toggle('active',category==='morning');$('evening').classList.toggle('active',category==='evening');$('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';$('date').textContent=new Date().toLocaleDateString('ru-RU');$('status').textContent=`Прочитано: ${n} из ${list.length}`;$('progress').max=list.length||1;$('progress').value=n;$('list').innerHTML=list.length?list.map((a,i)=>`<article class="card ${s.checked[i]?'done':''}"><h3>${i+1}. ${a[0]}</h3><div class="arabic" lang="ar">${a[1]}</div>${a[2]?`<p>${a[2]}</p>`:''}<p><b>Перевод смысла:</b> ${a[3]}</p>${counter(a,i,s)}<label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label></article>`).join(''):'<p class="card">Вечерний список ещё не добавлен.</p>';$('list').querySelectorAll('input').forEach(bindCounter);$('finish').textContent=s.finished?'✓ Все азкары прочитаны!':'';renderCalendar()}
+const names={hisn:'Крепость мусульманина',muslim:'Муслим',bukhari:'Аль-Бухари',abudawud:'Абу Дауд',ibnmajah:'Ибн Маджа'};
+function link(id){
+ const q=id.startsWith('q'),[book,num]=id.split(':');
+ return `<a target="_blank" rel="noopener noreferrer" href="${q?'https://quran.com/'+id.slice(1).replace(':','/'):'https://sunnah.com/'+id}">${q?'Коран '+id.slice(1):names[book]+' № '+num}</a>`;
+}
+const current={morning:0,evening:0};
+function resume(){
+ for(const c of ['morning','evening']){
+  const s=data[day()]?.[c],ids=order(lists[c]);
+  const partial=ids.findIndex(i=>s?.counts?.[i]>0&&!s.checked[i]);
+  current[c]=partial>=0?partial:Math.max(0,ids.findIndex(i=>!s?.checked[i]));
+ }
+}
+function order(list){return [0,1,2,3,list.length-2,list.length-1,...list.slice(4,-2).map((_,i)=>i+4)]}
+function summary(){
+ const s=state(),list=lists[category],n=list.filter((_,i)=>s.checked[i]).length;
+ $('status').textContent='Прочитано: '+n+' из '+list.length;
+ $('progress').max=list.length;$('progress').value=n;
+ $('finish').textContent=n===list.length?'✓ Все азкары прочитаны!':s.legacy?'Отметка за прежний список сохранена.':'';
+ $('numbers').querySelectorAll('button').forEach((btn,j)=>btn.classList.toggle('read',!!s.checked[order(list)[j]]));
+ renderCalendar()
+}
+function choose(j){
+ current[category]=j;render();$('reader').scrollIntoView({block:'start'});
+}
+function render(){
+ const s=state(),list=lists[category],positions=order(list),j=current[category],i=positions[j],a=list[i];
+ if(s.finished&&s.checked[list.length-1]===undefined&&s.checked[list.length-2]===undefined)s.legacy=true;
+ for(const c of ['morning','evening'])$(c).classList.toggle('active',category===c);
+ $('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';
+ $('date').textContent=new Date().toLocaleDateString('ru-RU');
+ $('list').innerHTML=`<article class="${s.checked[i]?'done':''}">
+ <h3>${j+1}. ${a[0]}</h3>
+ <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
+ <details open><summary>Перевод смысла</summary><p>${a[3]}</p></details>
+ <details open><summary>Транскрипция</summary><p>${a[2]}</p></details>
+ <div class="meta"><div><span>Повторения</span>${a[4]??1}</div><div><span>Источники</span>${a[5].map(link).join('<br>')}</div></div>
+ ${a[6]?'<aside>'+a[6]+'</aside>':''}
+ <label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
+ <div class="dock">${counter(a,i,s)}<div id="numbers" aria-label="Выбор азкара">${positions.map((id,k)=>`<button aria-label="${k+1}. ${list[id][0]}" aria-current="${k===j}">${k+1}</button>`).join('')}</div></div></article>`;
+ bindCounter($('list').querySelector('input'));
+ $('numbers').querySelectorAll('button').forEach((btn,k)=>btn.onclick=()=>choose(k));
+ const row=$('numbers'),active=row.children[j];row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2;
+ summary()
+}
 let monthView=new Date();monthView.setDate(1);
 function renderCalendar(){
 const y=monthView.getFullYear(),m=monthView.getMonth();
@@ -108,5 +274,5 @@ $('total').textContent='Завершено дней за месяц: '+full;
 $('prev').onclick=()=>{monthView.setMonth(monthView.getMonth()-1);renderCalendar()};
 $('next').onclick=()=>{monthView.setMonth(monthView.getMonth()+1);renderCalendar()};
 
-$('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();setInterval(()=>{if(last!==day()){last=day();render()}},1000);render();
+$('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();setInterval(()=>{if(last!==day()){last=day();resume();render()}},1000);resume();render();
 </script></body></html>
