@@ -238,7 +238,7 @@ function render(){
  $('list').innerHTML=positions.map(i=>{const a=list[i];return `<article id="azkar-${i}" class="${s.checked[i]?'done':''}">
  <div class="title"><h3>${a[0]}</h3><span aria-label="Повторения">× ${a[4]??1}</span></div>
  <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
- <details class="translation" open><summary>Перевод смысла</summary><p>${a[3]}</p></details>
+ <details class="translation"${a[3].length>250?'':' open'}><summary>Перевод смысла</summary><p>${a[3]}</p></details>
  ${a[2]?`<details open><summary>Транскрипция</summary><p>${a[2]}</p></details>`:''}
  <div class="actions"><label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
  ${counter(a,i,s)}</div></article>`}).join('');
