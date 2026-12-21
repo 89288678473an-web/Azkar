@@ -19,7 +19,7 @@ header .bar{max-width:680px;margin:auto;display:grid;grid-template-columns:44px 
 .title,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 button{border:0;border-radius:12px;background:#155a48;color:white;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:disabled{opacity:.5;cursor:default}
-#theme,#jump{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#ffffff09;border:1px solid #f5dcab40;color:#f5dcab}
+#theme,#installApp{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#ffffff09;border:1px solid #f5dcab40;color:#f5dcab}
 #theme svg{fill:transparent;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
 #theme[aria-pressed="true"] svg{fill:currentColor}
 #theme:focus-visible{outline:2px solid currentColor}
@@ -32,28 +32,13 @@ main{position:relative;max-width:720px;margin:-23px auto 0;padding:0 clamp(10px,
 body{background:var(--page)}
 nav,.card:not(.overview),article{background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
 nav button{display:flex;align-items:center;justify-content:center;gap:7px}
-.calendar-link{justify-self:end;text-decoration:none;font-weight:600}
-#heading{font-size:16px}
-#date,#status,.calendar-link{font-size:13px;font-variant-numeric:tabular-nums}
-#calendar{scroll-margin-top:12px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 nav{display:flex;gap:4px;padding:4px;border-radius:16px;box-shadow:0 4px 14px #102e2610}
 nav button{flex:1;background:transparent;color:var(--accent);font-size:15px;font-weight:600}
 nav .active{background:#155a48;color:white}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
-.overview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:5px 7px 4px;border:none;font-size:14px}
-#date,#status,small,.weekday{color:var(--muted)}
-#date,#jump{text-align:right}
-a{color:var(--link);text-underline-offset:3px}
-progress{width:100%;height:6px;grid-column:1/-1;accent-color:var(--accent);border:0;border-radius:10px;overflow:hidden;margin-top:5px;background:var(--soft)}
-progress::-webkit-progress-bar{background:var(--soft)}
-progress::-webkit-progress-value{background:var(--accent);border-radius:10px}
-#continue{grid-column:1/-1;margin-top:6px}
-.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}#total{font-weight:bold;font-size:15px}
- 
-
-.dark .calday.today{outline-color:var(--accent)}
-.dark .weekday{color:var(--muted)}
+#status{margin:14px 8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+small{color:var(--muted)}
 h2,h3{margin:0;font-size:18px}
 #reader article{scroll-margin-top:12px;overflow-wrap:anywhere;padding:16px clamp(14px,4vw,24px) 12px;border-radius:20px;margin-top:14px}
 #reader article.done{border-color:var(--accent)}
@@ -91,31 +76,24 @@ details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 @media(max-width:350px){.counter{gap:6px}nav button{font-size:14px}h1{font-size:21px}}
 
 [hidden]{display:none!important}
-.appRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 4px 0}
-#offlineState{font-size:12px;line-height:1.35;color:var(--muted)}
-#installApp,#saveCopy,#closeHelp{color:var(--accent);background:transparent;font-size:14px;font-weight:600}
-#installApp{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;padding:0 4px}
+#closeHelp{color:var(--accent);background:transparent;font-weight:600}
 #installHelp{width:min(92vw,400px);max-height:88vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #0003}
 #installHelp::backdrop{background:#031a18aa}
 #installHelp .appTitle{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 #installHelp img{border-radius:14px}
 #installHelp summary{font-size:15px;min-height:46px;color:var(--accent)}
 #installHelp p{font:15px/1.5 system-ui,sans-serif;margin:6px 0 12px}
-#installHelp .copyNote{margin:10px 0;background:var(--soft);border-radius:14px;padding:12px}
-#installHelp .copyNote p{font-size:14px;margin:0}
-#saveCopy{padding:0 2px}
 #nativeInstall,#closeHelp{width:100%}
 #closeHelp{margin-top:5px}
-@media(display-mode:standalone){#installApp{display:none}}
-</style></head><body><header><div class="bar"><a id="jump" href="#calendar" aria-label="Календарь чтения"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg></a><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a class="calendar-link" href="#calendar">Календарь</a><progress aria-label="Прогресс чтения" id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div class="appRow"><span id="offlineState" role="status"></span><button id="installApp" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Установить</button></div>
+</style></head><body><header><div class="bar"><button id="installApp" aria-label="Установка и резервная копия" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><div id="status" role="status"></div>
 <dialog id="installHelp" aria-labelledby="appTitle">
-<div class="appTitle"><img width="52" height="52" src="./icon-192.png" alt=""><h2 id="appTitle">Установить «Мои азкары»</h2></div>
-<p>Открывайте азкары с главного экрана. Перед первым чтением без сети запустите приложение с интернетом и дождитесь отметки «Доступно без интернета».</p>
+<div class="appTitle"><img width="52" height="52" src="./icon-192.png" alt=""><h2 id="appTitle">Мои азкары</h2></div>
+<div id="installOptions"><p>Установите приложение на главный экран. Перед первым чтением без сети откройте его с интернетом.</p>
 <details id="iosHelp"><summary>iPhone и iPad</summary><p>Откройте сайт в Safari. Нажмите «Поделиться» → «На экран Домой». Если есть переключатель «Открыть как веб-приложение», включите его. Нажмите «Добавить».</p></details>
 <details id="chromeHelp"><summary>Android и компьютер</summary><p>Откройте сайт в Chrome. В меню ⋮ выберите «Установить и создать ярлык» → «Установить». В некоторых версиях пункт называется «Добавить на главный экран». На компьютере можно нажать значок установки в адресной строке.</p></details>
-<div class="copyNote"><p>История хранится на устройстве. Если в приложении календарь окажется пустым, откройте «Резервная копия» внизу страницы и восстановите историю из файла.</p><button id="saveCopy">Скачать историю</button></div>
-<button id="nativeInstall" hidden>Установить приложение</button><button id="closeHelp">Закрыть</button></dialog>
-<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
+<button id="nativeInstall" hidden>Установить приложение</button></div><details id="backup"><summary>Резервная копия</summary><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p></details>
+<button id="closeHelp">Закрыть</button></dialog>
+<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -280,9 +258,8 @@ function bindCounter(el){
     arc.setAttribute('stroke-dashoffset',100-count*100/goal);
     arc.setAttribute('opacity',count?1:0);
     if(!el.checked&&i<lists[category].length-2&&old===goal)s.legacy=false;
-    const wasFinished=s.finished;
     s.finished=!!s.legacy||lists[category].every((_,j)=>s.checked[j]);
-    save();summary(wasFinished!==s.finished);
+    save();summary();
 
   }
   dial.onclick=()=>change(1);
@@ -303,24 +280,16 @@ $('theme').onclick=()=>{
  try{localStorage.setItem(themeKey,next?'dark':'light')}catch{}
 };
 function order(list){return [0,1,2,3,list.length-2,list.length-1,...list.slice(4,-2).map((_,i)=>i+4)]}
-function summary(refreshCalendar=true){
+function summary(){
  const s=state(),list=lists[category],n=list.filter((_,i)=>s.checked[i]).length;
  $('status').textContent=n+' из '+list.length+' прочитано';
- $('progress').max=list.length;$('progress').value=n;
  $('finish').textContent=n===list.length?'✓ Все азкары прочитаны!':s.legacy?'Отметка за прежний список сохранена.':'';
- const ids=order(list),partial=ids.find(i=>s.counts?.[i]&&!s.checked[i]);
- const next=partial??ids.find(i=>!s.checked[i]);
- $('continue').hidden=next===undefined||next===0;
- $('continue').href='#azkar-'+next;
- if(refreshCalendar)renderCalendar()
 }
 function render(){
  const s=state(),list=lists[category],positions=order(list);
  if(s.finished&&s.checked[list.length-1]===undefined&&s.checked[list.length-2]===undefined)s.legacy=true;
  for(const c of ['morning','evening'])$(c).classList.toggle('active',category===c);
- $('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';
  updateHijri();
- $('date').textContent=new Date().toLocaleDateString('ru-RU');
  $('list').innerHTML=positions.map(i=>{const a=list[i];return `<article id="azkar-${i}" class="${s.checked[i]?'done':''}">
  <div class="title"><h3>${a[0]}</h3><span aria-label="Повторения">× ${a[4]??1}</span></div>
  <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
@@ -331,26 +300,6 @@ function render(){
  $('list').querySelectorAll('input').forEach(bindCounter);
  summary()
 }
-let monthView=new Date();monthView.setDate(1);
-function renderCalendar(){
-const y=monthView.getFullYear(),m=monthView.getMonth();
-$('month').textContent=monthView.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
-let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="weekday">${x}</div>`).join('');
-html+='<div></div>'.repeat((new Date(y,m,1).getDay()+6)%7);
-let full=0;
-for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
-const k=`${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
-const a=!!data[k]?.morning?.finished,b=!!data[k]?.evening?.finished;
-if(a&&b)full++;
-const status=a&&b?'both':a?'am':b?'pm':'';
-const desc=a&&b?'Утро и вечер':a?'Только утро':b?'Только вечер':'Не завершено';
-html+=`<div class="calday ${status} ${k===day()?'today':''} ${k>day()?'future':''}" aria-label="${i}: ${desc}" title="${desc}">${i}</div>`;
-}
-$('history').innerHTML=html;
-$('total').textContent='Завершено дней за месяц: '+full;
-}
-$('prev').onclick=()=>{monthView.setMonth(monthView.getMonth()-1);renderCalendar()};
-$('next').onclick=()=>{monthView.setMonth(monthView.getMonth()+1);renderCalendar()};
 
 $('morning').onclick=()=>{category='morning';render()};$('evening').onclick=()=>{category='evening';render()};let last=day();
 function checkDate(){if(last!==day()){last=day();render()}}
@@ -366,7 +315,7 @@ render();
  const installed=()=>standalone.matches||navigator.standalone===true;
  let pending=null,added=false;
  function sync(){
-  button.hidden=installed()||added;
+  $('installOptions').hidden=installed()||added;
   promptButton.hidden=!pending;
   $('iosHelp').open=ios;
   $('chromeHelp').open=!ios&&!pending;
@@ -381,7 +330,6 @@ render();
  });
  button.onclick=()=>{sync();modal.showModal()};
  $('closeHelp').onclick=()=>modal.close();
- $('saveCopy').onclick=()=>$('download').click();
  promptButton.onclick=async()=>{
   if(!pending)return;
   const event=pending;pending=null;
@@ -391,20 +339,10 @@ render();
    if(choice.outcome==='accepted'){added=true;modal.close()}
   }catch{}finally{sync()}
  };
- const status=$('offlineState');
  async function enableOffline(){
-  if(!('serviceWorker' in navigator)||!('caches' in window)){
-   status.textContent='Для чтения без сети откройте сайт в Chrome или Safari.';return;
-  }
-  status.textContent='Сохраняем для чтения без сети…';
-  try{
-   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
-   const ready=await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(()=>resolve(null),15000))]);
-   if(!ready||ready.scope!==reg.scope||!await caches.match(reg.scope))throw Error();
-   status.textContent='Доступно без интернета';
-  }catch{
-   status.textContent='Не удалось сохранить для чтения без сети. Обновите страницу при подключении.';
-  }
+  if(!('serviceWorker' in navigator))return;
+  try{await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})}
+  catch(error){console.warn(error)}
  }
  enableOffline();
  window.addEventListener('online',enableOffline);
