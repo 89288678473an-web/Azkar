@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мои азкары</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#174d3b;font:18px/1.6 Arial,sans-serif}header{background:#174d3b;color:#f5e5bb;text-align:center;padding:14px 12px}h1{margin:8px 0}main{max-width:740px;margin:auto;padding:16px}nav{display:flex;gap:8px}button{border:0;border-radius:12px;background:#174d3b;color:white;padding:14px;font:inherit;cursor:pointer}nav button{flex:1}button.active{background:#896b32}button:disabled{opacity:.5}.card{background:white;border:2px solid transparent;border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.done{background:#dcefe1;border-color:#40845c}h3{margin:0 0 10px}.arabic{font-size:29px;line-height:2;direction:rtl;text-align:right}label{display:flex;align-items:center;gap:12px;padding:12px;background:#174d3b0d;border-radius:10px;font-weight:bold}input{width:26px;height:26px;accent-color:#174d3b}progress{width:100%;accent-color:#174d3b}#finish{width:100%}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:8px 2px;border-bottom:1px solid #ddd}small{color:#53675d}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#174d3b;font:18px/1.6 Arial,sans-serif}header{background:#174d3b;color:#f5e5bb;text-align:center;padding:10px 12px;font-size:16px}header .arabic{font-size:25px;line-height:1.75}h1{font-size:26px;margin:3px 0 8px}main{max-width:740px;margin:auto;padding:16px}nav{display:flex;gap:8px}button{border:0;border-radius:12px;background:#174d3b;color:white;padding:14px;font:inherit;cursor:pointer}nav button{flex:1;padding:10px 4px;font-size:16px}button.active{background:#896b32}button:disabled{opacity:.5}.card{background:white;border:2px solid transparent;border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.done{background:#dcefe1;border-color:#40845c}h3{margin:0 0 10px}.arabic{font-size:29px;line-height:2;direction:rtl;text-align:right}label{display:flex;align-items:center;gap:12px;padding:12px;background:#174d3b0d;border-radius:10px;font-weight:bold}input{width:26px;height:26px;accent-color:#174d3b}progress{width:100%;accent-color:#174d3b}#finish{width:100%}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:8px 2px;border-bottom:1px solid #ddd}small{color:#53675d}
 
 .calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}#total{font-weight:bold;font-size:15px}
  
@@ -20,20 +20,21 @@
 #reader{background:#121213;color:#fafafa;border-radius:20px;margin:12px 0;scroll-margin-top:8px;overflow:clip}
 #reader article{padding:22px clamp(16px,4vw,36px) 0}
 #reader h3{font-size:17px;color:#88cfff;margin-bottom:24px}
-#reader .arabic{font:clamp(27px,6.6vw,36px)/2.05 "Noto Naskh Arabic","Times New Roman",serif;margin-bottom:26px}
-#reader details,.meta{border-top:1px solid #323235;padding:18px 0}
+#reader .arabic{font:clamp(29px,7.1vw,38px)/1.88 "Noto Naskh Arabic","Times New Roman",serif;margin-bottom:16px}
+#reader details,.meta{border-top:1px solid #323235;padding:12px 0}
 #reader summary,.meta span{color:#b4b4ba;font:13px/1.5 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
 #reader summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 #reader summary:after{content:'⌄';float:right;font-size:20px;line-height:1}
 #reader details[open] summary:after{transform:rotate(180deg)}
-#reader p{font:clamp(20px,4.7vw,24px)/1.62 Georgia,serif;margin:12px 0 0}
-.meta{display:grid;grid-template-columns:37% 1fr;gap:8px;font-size:16px}
-.meta span{display:block;margin-bottom:8px;font-size:12px}
-.meta a{color:white;text-underline-offset:4px;line-height:1.9}
+#reader p{font:clamp(21px,5vw,25px)/1.52 Georgia,serif;margin:8px 0 0}
+#reader .translation p{font:clamp(16px,3.8vw,18px)/1.55 Arial,sans-serif}
+.meta{display:grid;grid-template-columns:36% 1fr;gap:8px;font-size:15px}
+.meta span{display:block;margin-bottom:4px;font-size:12px}
+.meta a{color:white;text-underline-offset:4px;line-height:1.75}
 #reader aside{font-size:15px;color:#ccc;margin-bottom:16px}
 #reader label{background:#222225;font-size:16px}#reader input{accent-color:#249dea}
 #reader .done{background:transparent}
-#status{display:inline-block;margin-right:14px}
+#status{font-size:16px;display:inline-block;margin-right:14px}
 #jump{color:#174d3b;font-size:16px}
 #backup button{margin:4px 4px 4px 0;font-size:16px;padding:12px}
 #backup p{font-size:15px}
@@ -45,9 +46,9 @@ body,#reader,.card{background:var(--surface);color:var(--ink)}
 #theme{background:transparent;color:inherit;border:1px solid currentColor;padding:7px 18px;font-size:16px;border-radius:30px}
 .card{border:1px solid var(--line)}
 #reader{border-radius:0;overflow:visible}
-#reader article{padding:24px clamp(2px,2vw,16px);scroll-margin-top:10px}
+#reader article{padding:18px clamp(2px,1vw,12px);scroll-margin-top:10px}
 #reader article+article{border-top:5px solid var(--soft)}
-#reader h3{color:var(--accent);font-size:21px;margin-bottom:16px}
+#reader h3{color:var(--accent);font-size:19px;margin-bottom:10px}
 #reader details,.meta{border-color:var(--line)}
 #reader summary,.meta span,#reader aside,.weekday,small{color:var(--muted)}
 #reader label,.undo{background:var(--soft);color:var(--ink)}
@@ -55,9 +56,14 @@ body,#reader,.card{background:var(--surface);color:var(--ink)}
 .meta a,#jump,#continue,.back{color:var(--link)}
 .dark .calday.today{outline-color:var(--accent)}
 .dark progress{accent-color:var(--accent)}
-.counter{margin:18px auto 0}
-.dial{width:98px;height:98px;background:#096fae}
-.dial strong{font-size:32px}.dial small{font-size:14px;color:white}.dial .arc{stroke:white}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+#reader label{padding:10px;gap:7px;min-height:44px;font-size:15px;cursor:pointer}
+#reader input{width:21px;height:21px;margin:0}
+.counter{margin:0 0 0 auto;gap:10px}
+.counter:after{display:none}
+.undo{width:44px;height:44px;font-size:16px}
+.dial{width:80px;height:80px;padding:0;background:#096fae}
+.dial strong{font-size:25px}.dial small{font-size:12px;color:white}.dial .arc{stroke:white}
 .dial:disabled{background:#196245}
 @media(max-width:390px){nav button{padding:12px 4px;font-size:16px}}
 
@@ -211,8 +217,9 @@ function bindCounter(el){
     arc.setAttribute('stroke-dashoffset',100-count*100/goal);
     arc.setAttribute('opacity',count?1:0);
     if(!el.checked&&i<lists[category].length-2&&old===goal)s.legacy=false;
+    const wasFinished=s.finished;
     s.finished=!!s.legacy||lists[category].every((_,j)=>s.checked[j]);
-    save();summary();
+    save();summary(wasFinished!==s.finished);
 
   }
   dial.onclick=()=>change(1);
@@ -238,7 +245,7 @@ $('theme').onclick=()=>{
  try{localStorage.setItem(themeKey,next?'dark':'light')}catch{}
 };
 function order(list){return [0,1,2,3,list.length-2,list.length-1,...list.slice(4,-2).map((_,i)=>i+4)]}
-function summary(){
+function summary(refreshCalendar=true){
  const s=state(),list=lists[category],n=list.filter((_,i)=>s.checked[i]).length;
  $('status').textContent='Прочитано: '+n+' из '+list.length;
  $('progress').max=list.length;$('progress').value=n;
@@ -247,7 +254,7 @@ function summary(){
  const next=partial??ids.find(i=>!s.checked[i]);
  $('continue').hidden=next===undefined||next===0;
  $('continue').href='#azkar-'+next;
- renderCalendar()
+ if(refreshCalendar)renderCalendar()
 }
 function render(){
  const s=state(),list=lists[category],positions=order(list);
@@ -258,12 +265,12 @@ function render(){
  $('list').innerHTML=positions.map(i=>{const a=list[i];return `<article id="azkar-${i}" class="${s.checked[i]?'done':''}">
  <h3>${a[0]}</h3>
  <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
- <details open><summary>Перевод смысла</summary><p>${a[3]}</p></details>
+ <details class="translation" open><summary>Перевод смысла</summary><p>${a[3]}</p></details>
  <details open><summary>Транскрипция</summary><p>${a[2]}</p></details>
  <div class="meta"><div><span>Повторения</span>${a[4]??1}</div><div><span>Источники</span>${a[5].map(link).join('<br>')}</div></div>
  ${a[6]?'<aside>'+a[6]+'</aside>':''}
- <label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
- ${counter(a,i,s)}</article>`}).join('');
+ <div class="actions"><label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
+ ${counter(a,i,s)}</div></article>`}).join('');
  $('list').querySelectorAll('input').forEach(bindCounter);
  summary()
 }
