@@ -37,7 +37,12 @@ nav{display:flex;gap:4px;padding:4px;border-radius:16px;box-shadow:0 4px 14px #1
 nav button{flex:1;background:transparent;color:var(--accent);font-size:15px;font-weight:600}
 nav .active{background:#155a48;color:white}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
-#status{margin:14px 8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#progress{appearance:none;display:block;width:calc(100% - 16px);height:6px;margin:9px 8px 0;border:none;border-radius:6px;overflow:hidden;background:var(--line);accent-color:var(--accent)}
+#progress::-webkit-progress-bar{background:var(--line)}
+#progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
+#progress::-moz-progress-bar{background:var(--accent);border-radius:6px}
+#closing{margin:24px auto 6px;padding:0 12px;color:var(--accent);text-align:center;font:600 19px/1.5 Georgia,serif;text-wrap:balance}
+#status{margin:14px 8px 0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
 small{color:var(--muted)}
 h2,h3{margin:0;font-size:18px}
 #reader article{scroll-margin-top:12px;overflow-wrap:anywhere;padding:16px clamp(14px,4vw,24px) 12px;border-radius:20px;margin-top:14px}
@@ -85,7 +90,7 @@ details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 #installHelp p{font:15px/1.5 system-ui,sans-serif;margin:6px 0 12px}
 #nativeInstall,#closeHelp{width:100%}
 #closeHelp{margin-top:5px}
-</style></head><body><header><div class="bar"><button id="installApp" aria-label="Установка и резервная копия" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><div id="status" role="status"></div>
+</style></head><body><header><div class="bar"><button id="installApp" aria-label="Установка и резервная копия" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><div id="status" role="status"></div><progress id="progress" aria-label="Прогресс чтения" value="0" max="16"></progress>
 <dialog id="installHelp" aria-labelledby="appTitle">
 <div class="appTitle"><img width="52" height="52" src="./icon-192.png" alt=""><h2 id="appTitle">Мои азкары</h2></div>
 <div id="installOptions"><p>Установите приложение на главный экран. Перед первым чтением без сети откройте его с интернетом.</p>
@@ -93,7 +98,7 @@ details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 <details id="chromeHelp"><summary>Android и компьютер</summary><p>Откройте сайт в Chrome. В меню ⋮ выберите «Установить и создать ярлык» → «Установить». В некоторых версиях пункт называется «Добавить на главный экран». На компьютере можно нажать значок установки в адресной строке.</p></details>
 <button id="nativeInstall" hidden>Установить приложение</button></div><details id="backup"><summary>Резервная копия</summary><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p></details>
 <button id="closeHelp">Закрыть</button></dialog>
-<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p></main><script>
+<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><p id="closing">Да убережёт тебя Аллах от всего зла.</p></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -282,6 +287,8 @@ $('theme').onclick=()=>{
 function order(list){return [0,1,2,3,list.length-2,list.length-1,...list.slice(4,-2).map((_,i)=>i+4)]}
 function summary(){
  const s=state(),list=lists[category],n=list.filter((_,i)=>s.checked[i]).length;
+ $('progress').max=list.length;
+ $('progress').value=n;
  $('status').textContent=n+' из '+list.length+' прочитано';
  $('finish').textContent=n===list.length?'✓ Все азкары прочитаны!':s.legacy?'Отметка за прежний список сохранена.':'';
 }
