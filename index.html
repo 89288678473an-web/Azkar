@@ -3,7 +3,7 @@
 :root.dark{color-scheme:dark;--surface:#000;--ink:#f3f5f4;--muted:#b4c6bf;--accent:#98e3c9;--line:#26342f;--soft:#101e19;--link:#98e3c9;--gold:#e5c285}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header{text-align:center;background:linear-gradient(120deg,#0d4036,#145647);color:#fff;padding:12px 14px 14px;font-size:13px}
+header{text-align:center;position:relative;isolation:isolate;background:linear-gradient(115deg,#07382f,#15574a 52%,#07382f);color:#fff;padding:18px 14px 36px;font-size:13px}
 .dark header{background:#000;border-bottom:1px solid var(--line)}
 #hijri{display:block;color:#f5dcab;font-size:clamp(13px,3.7vw,15px);line-height:1.4;margin-bottom:3px}
 h1{font:600 24px/1.3 Georgia,serif;margin:0}
@@ -12,18 +12,29 @@ header .bar{max-width:680px;margin:auto;display:grid;grid-template-columns:44px 
 .title,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 button{border:0;border-radius:12px;background:#155a48;color:white;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:disabled{opacity:.5;cursor:default}
-#theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:#f5dcab}
+#theme,#jump{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#ffffff09;border:1px solid #f5dcab40;color:#f5dcab}
 #theme svg{fill:transparent;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
 #theme[aria-pressed="true"] svg{fill:currentColor}
 #theme:focus-visible{outline:2px solid currentColor}
 #theme:active{background:#ffffff1a}
 @media(prefers-reduced-motion:no-preference){#theme svg{transition:fill .2s ease}}
-main{max-width:720px;margin:auto;padding:14px clamp(14px,4vw,22px)}
-nav{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0 64 32 32 64 0 32Z M9.37 9.37H54.63V54.63H9.37Z M0 0 64 64M64 0 0 64' fill='none' stroke='%23e4c990' stroke-width='.7'/%3E%3C/svg%3E");mask-image:linear-gradient(90deg,black,transparent 42%,transparent 58%,black)}
+main{position:relative;max-width:720px;margin:-23px auto 0;padding:0 clamp(10px,3vw,20px) 28px}
+:root{--page:#f4f7f5;--shadow:0 3px 14px #123b2c08}
+:root.dark{--page:#000;--surface:#0b100f;--shadow:none}
+body{background:var(--page)}
+nav,.card:not(.overview),article{background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+nav button{display:flex;align-items:center;justify-content:center;gap:7px}
+.calendar-link{justify-self:end;text-decoration:none;font-weight:600}
+#heading{font-size:16px}
+#date,#status,.calendar-link{font-size:13px;font-variant-numeric:tabular-nums}
+#calendar{scroll-margin-top:12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:flex;gap:4px;padding:4px;border-radius:16px;box-shadow:0 4px 14px #102e2610}
 nav button{flex:1;background:transparent;color:var(--accent);font-size:15px;font-weight:600}
 nav .active{background:#155a48;color:white}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
-.overview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:4px 2px 10px;border:none;font-size:14px}
+.overview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:5px 7px 4px;border:none;font-size:14px}
 #date,#status,small,.weekday{color:var(--muted)}
 #date,#jump{text-align:right}
 a{color:var(--link);text-underline-offset:3px}
@@ -37,9 +48,10 @@ progress::-webkit-progress-value{background:var(--accent);border-radius:10px}
 .dark .calday.today{outline-color:var(--accent)}
 .dark .weekday{color:var(--muted)}
 h2,h3{margin:0;font-size:18px}
-#reader article{scroll-margin-top:12px;overflow-wrap:anywhere;padding:10px 0 15px}
-article+article{border-top:1px solid var(--line);margin-top:8px}
-article+article:before{content:"";display:block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin:-15px auto 16px;box-shadow:0 0 0 5px var(--surface)}
+#reader article{scroll-margin-top:12px;overflow-wrap:anywhere;padding:16px clamp(14px,4vw,24px) 12px;border-radius:20px;margin-top:14px}
+#reader article.done{border-color:var(--accent)}
+.title h3{display:flex;align-items:center;gap:10px}
+.title h3:before{content:"";width:12px;height:12px;flex-shrink:0;background:var(--gold);clip-path:polygon(50% 0,65% 15%,85% 15%,85% 35%,100% 50%,85% 65%,85% 85%,65% 85%,50% 100%,35% 85%,15% 85%,15% 65%,0 50%,15% 35%,15% 15%,35% 15%)}
 .title{color:var(--accent)}
 .title h3{font-size:17px;font-weight:650}
 .title span{border-radius:20px;background:var(--soft);font-size:14px;font-weight:600;padding:3px 11px;white-space:nowrap}
@@ -51,16 +63,18 @@ summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;
 details[open] summary:after{transform:rotate(225deg)}
 details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 .translation p{font:clamp(15px,3.8vw,17px)/1.5 system-ui,sans-serif}
-.actions{flex-wrap:wrap;margin-top:4px}
-label,.counter{display:flex;align-items:center;gap:8px}
-label{cursor:pointer;min-height:44px;font-size:14px;font-weight:500}
-input{width:20px;height:20px;margin:0;accent-color:#17674e}
-.done label{color:var(--accent)}
-.counter{margin-left:auto;user-select:none;gap:12px}
+.actions{padding-top:10px;border-top:1px solid var(--line);margin-top:4px}
+.mark{position:relative;cursor:pointer;display:grid;place-items:center;min-height:48px;min-width:48px}
+.mark input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mark span,.undo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.mark input:checked+span{background:#14735a;color:white;border-color:#14735a;box-shadow:0 0 0 4px var(--soft)}
+.mark input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.counter{margin-left:auto;display:flex;align-items:center;user-select:none;gap:12px}
+@media(prefers-reduced-motion:no-preference){.mark span,.dial,article{transition:background-color .15s,border-color .15s,transform .15s}.mark:active span{transform:scale(.94)}}
 .undo{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:15px}
-.dial{position:relative;display:grid;place-content:center;width:72px;height:72px;border-radius:50%;background:#096fae;line-height:1.12;padding:0}
+.dial{position:relative;display:grid;place-content:center;width:72px;height:72px;border-radius:50%;background:linear-gradient(145deg,#1582c1,#075f96);box-shadow:0 3px 9px #005e9226;line-height:1.12;padding:0}
 .dial svg{position:absolute;inset:4px;width:calc(100% - 8px);transform:rotate(-90deg);fill:none;stroke:#ffffff42;stroke-width:4}
-.dial .arc{stroke:white;stroke-linecap:round}
+.dial .arc{stroke:#ffe4a8;stroke-linecap:round}
 .dial strong{font-size:22px;font-variant-numeric:tabular-nums}
 .dial small{font-size:11px;color:white}
 .dial:enabled:active{transform:scale(.97)}
@@ -68,7 +82,7 @@ input{width:20px;height:20px;margin:0;accent-color:#17674e}
 #backup button{margin:4px 4px 4px 0;font-size:15px;padding:10px}
 #backup p{font-size:15px}
 @media(max-width:350px){.counter{gap:6px}nav button{font-size:14px}h1{font-size:21px}}
-</style></head><body><header><div class="bar"><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
+</style></head><body><header><div class="bar"><a id="jump" href="#calendar" aria-label="Календарь чтения"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg></a><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a class="calendar-link" href="#calendar">Календарь</a><progress aria-label="Прогресс чтения" id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -210,7 +224,7 @@ function counter(a,i,s){
         <circle cx="50" cy="50" r="46"/>
         <circle class="arc" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-count*100/goal}" opacity="${count?1:0}"/>
       </svg>
-      <strong>${count}</strong><small>${count===goal?'✓ Готово':'из '+goal}</small>
+      <strong>${count}</strong><small>из ${goal}</small>
     </button>
   </div>`;
 }
@@ -225,11 +239,9 @@ function bindCounter(el){
     s.counts[i]=count;
     s.checked[i]=el.checked=count===goal;
     card.classList.toggle('done',el.checked);
-    el.nextSibling.textContent=el.checked?'✓ Прочитано':'Я прочитал';
     dial.disabled=el.checked;
     undo.disabled=!count;
     dial.querySelector('strong').textContent=count;
-    dial.querySelector('small').textContent=el.checked?'✓ Готово':'из '+goal;
     dial.setAttribute('aria-label',`Засчитать повторение, ${count} из ${goal}`);
     const arc=dial.querySelector('.arc');
     arc.setAttribute('stroke-dashoffset',100-count*100/goal);
@@ -260,7 +272,7 @@ $('theme').onclick=()=>{
 function order(list){return [0,1,2,3,list.length-2,list.length-1,...list.slice(4,-2).map((_,i)=>i+4)]}
 function summary(refreshCalendar=true){
  const s=state(),list=lists[category],n=list.filter((_,i)=>s.checked[i]).length;
- $('status').textContent='Прочитано: '+n+' из '+list.length;
+ $('status').textContent=n+' из '+list.length+' прочитано';
  $('progress').max=list.length;$('progress').value=n;
  $('finish').textContent=n===list.length?'✓ Все азкары прочитаны!':s.legacy?'Отметка за прежний список сохранена.':'';
  const ids=order(list),partial=ids.find(i=>s.counts?.[i]&&!s.checked[i]);
@@ -281,7 +293,7 @@ function render(){
  <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
  <details class="translation"${a[3].length>250?'':' open'}><summary>Перевод смысла</summary><p>${a[3]}</p></details>
  ${a[2]?`<details open><summary>Транскрипция</summary><p>${a[2]}</p></details>`:''}
- <div class="actions"><label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
+ <div class="actions"><label class="mark"><input type="checkbox" aria-label="Отметить как прочитанное — ${a[0]}" data-i="${i}" ${s.checked[i]?'checked':''}><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" stroke-width="2.6"/></svg></span></label>
  ${counter(a,i,s)}</div></article>`}).join('');
  $('list').querySelectorAll('input').forEach(bindCounter);
  summary()
