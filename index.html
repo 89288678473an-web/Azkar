@@ -1,73 +1,68 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мои азкары</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#174d3b;font:18px/1.6 Arial,sans-serif}header{background:#174d3b;color:#f5e5bb;text-align:center;padding:10px 12px;font-size:16px}header .arabic{font-size:25px;line-height:1.75}h1{font-size:26px;margin:3px 0 8px}main{max-width:740px;margin:auto;padding:16px}nav{display:flex;gap:8px}button{border:0;border-radius:12px;background:#174d3b;color:white;padding:14px;font:inherit;cursor:pointer}nav button{flex:1;padding:10px 4px;font-size:16px}button.active{background:#896b32}button:disabled{opacity:.5}.card{background:white;border:2px solid transparent;border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.done{background:#dcefe1;border-color:#40845c}h3{margin:0 0 10px}.arabic{font-size:29px;line-height:2;direction:rtl;text-align:right}label{display:flex;align-items:center;gap:12px;padding:12px;background:#174d3b0d;border-radius:10px;font-weight:bold}input{width:26px;height:26px;accent-color:#174d3b}progress{width:100%;accent-color:#174d3b}#finish{width:100%}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:8px 2px;border-bottom:1px solid #ddd}small{color:#53675d}
-
+:root{color-scheme:light;--surface:#fff;--ink:#172b26;--muted:#516761;--accent:#11604c;--line:#dde8e3;--soft:#eff6f2;--link:#11604c;--gold:#ab803e}
+:root.dark{color-scheme:dark;--surface:#000;--ink:#f3f5f4;--muted:#b4c6bf;--accent:#98e3c9;--line:#26342f;--soft:#101e19;--link:#98e3c9;--gold:#e5c285}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{text-align:center;background:linear-gradient(120deg,#0d4036,#145647);color:#fff;padding:12px 14px 14px;font-size:13px}
+.dark header{background:#000;border-bottom:1px solid var(--line)}
+header .arabic{color:#f5dcab;font-size:23px;line-height:1.75;direction:rtl}
+h1{font:600 24px/1.3 Georgia,serif;margin:0}
+header .bar{max-width:680px;margin:9px auto 0;border-top:1px solid #ffffff36;padding-top:10px}
+.bar,.title,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button{border:0;border-radius:12px;background:#155a48;color:white;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+#theme{border:1px solid #ffffff66;background:#ffffff0d;font-size:14px;min-height:40px;padding:6px 13px;border-radius:24px}
+main{max-width:720px;margin:auto;padding:14px clamp(14px,4vw,22px)}
+nav{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
+nav button{flex:1;background:transparent;color:var(--accent);font-size:15px;font-weight:600}
+nav .active{background:#155a48;color:white}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.overview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:4px 2px 10px;border:none;font-size:14px}
+#date,#status,small,.weekday{color:var(--muted)}
+#date,#jump{text-align:right}
+a{color:var(--link);text-underline-offset:3px}
+progress{width:100%;height:6px;grid-column:1/-1;accent-color:var(--accent);border:0;border-radius:10px;overflow:hidden;margin-top:5px;background:var(--soft)}
+progress::-webkit-progress-bar{background:var(--soft)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:10px}
+#continue{grid-column:1/-1;margin-top:6px}
 .calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}#total{font-weight:bold;font-size:15px}
  
-.counter{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px auto}
-.counter button{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
-.dial{position:relative;display:grid;place-content:center;width:146px;height:146px;border-radius:50%;background:#174d3b;box-shadow:0 5px 12px #174d3b30;line-height:1.2}
-.dial svg{position:absolute;inset:5px;width:calc(100% - 10px);transform:rotate(-90deg);fill:none;stroke:#ffffff30;stroke-width:5}
-.dial .arc{stroke:#f6d58e;stroke-linecap:round;transition:stroke-dashoffset .15s}
-.dial strong{font-size:44px;font-variant-numeric:tabular-nums}
-.dial small{font-size:16px;color:#f5e5bb}
-.dial:active{transform:scale(.97)}
-.dial:disabled{opacity:1;background:#23764b;cursor:default}
-.undo{width:46px;height:46px;padding:0;border-radius:50%;background:#e8efe9;color:#174d3b;font-weight:bold}
-.counter:after{content:"";width:46px}
-@media(max-width:350px){.counter{gap:6px}.counter:after{display:none}}
-@media(prefers-reduced-motion:reduce){.dial .arc{transition:none}}
 
-#reader{background:#121213;color:#fafafa;border-radius:20px;margin:12px 0;scroll-margin-top:8px;overflow:clip}
-#reader article{padding:22px clamp(16px,4vw,36px) 0}
-#reader h3{font-size:17px;color:#88cfff;margin-bottom:24px}
-#reader .arabic{font:clamp(29px,7.1vw,38px)/1.88 "Noto Naskh Arabic","Times New Roman",serif;margin-bottom:16px}
-#reader details,.meta{border-top:1px solid #323235;padding:12px 0}
-#reader summary,.meta span{color:#b4b4ba;font:13px/1.5 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
-#reader summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-#reader summary:after{content:'⌄';float:right;font-size:20px;line-height:1}
-#reader details[open] summary:after{transform:rotate(180deg)}
-#reader p{font:clamp(21px,5vw,25px)/1.52 Georgia,serif;margin:8px 0 0}
-#reader .translation p{font:clamp(16px,3.8vw,18px)/1.55 Arial,sans-serif}
-.meta{display:grid;grid-template-columns:36% 1fr;gap:8px;font-size:15px}
-.meta span{display:block;margin-bottom:4px;font-size:12px}
-.meta a{color:white;text-underline-offset:4px;line-height:1.75}
-#reader aside{font-size:15px;color:#ccc;margin-bottom:16px}
-#reader label{background:#222225;font-size:16px}#reader input{accent-color:#249dea}
-#reader .done{background:transparent}
-#status{font-size:16px;display:inline-block;margin-right:14px}
-#jump{color:#174d3b;font-size:16px}
-#backup button{margin:4px 4px 4px 0;font-size:16px;padding:12px}
-#backup p{font-size:15px}
-
-:root{color-scheme:light;--surface:white;--ink:#17231f;--muted:#55605b;--accent:#15543e;--line:#d8e1de;--soft:#eef5f2;--link:#075d92}
-:root.dark{color-scheme:dark;--surface:#000;--ink:#f5f5f5;--muted:#bcbec4;--accent:#95e0c3;--line:#343438;--soft:#1a1b1d;--link:#92d2ff}
-body,#reader,.card{background:var(--surface);color:var(--ink)}
-.dark header{background:#000;border-bottom:1px solid var(--line)}
-#theme{background:transparent;color:inherit;border:1px solid currentColor;padding:7px 18px;font-size:16px;border-radius:30px}
-.card{border:1px solid var(--line)}
-#reader{border-radius:0;overflow:visible}
-#reader article{padding:18px clamp(2px,1vw,12px);scroll-margin-top:10px}
-#reader article+article{border-top:5px solid var(--soft)}
-#reader h3{color:var(--accent);font-size:19px;margin-bottom:10px}
-#reader details,.meta{border-color:var(--line)}
-#reader summary,.meta span,#reader aside,.weekday,small{color:var(--muted)}
-#reader label,.undo{background:var(--soft);color:var(--ink)}
-#reader .done label{color:var(--accent)}
-.meta a,#jump,#continue,.back{color:var(--link)}
 .dark .calday.today{outline-color:var(--accent)}
-.dark progress{accent-color:var(--accent)}
-.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
-#reader label{padding:10px;gap:7px;min-height:44px;font-size:15px;cursor:pointer}
-#reader input{width:21px;height:21px;margin:0}
-.counter{margin:0 0 0 auto;gap:10px}
-.counter:after{display:none}
-.undo{width:44px;height:44px;font-size:16px}
-.dial{width:80px;height:80px;padding:0;background:#096fae}
-.dial strong{font-size:25px}.dial small{font-size:12px;color:white}.dial .arc{stroke:white}
-.dial:disabled{background:#196245}
-@media(max-width:390px){nav button{padding:12px 4px;font-size:16px}}
-
-</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>Мои азкары</h1><button id="theme">☾ Чёрный фон</button></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
+.dark .weekday{color:var(--muted)}
+h2,h3{margin:0;font-size:18px}
+#reader article{scroll-margin-top:12px;overflow-wrap:anywhere;padding:10px 0 15px}
+article+article{border-top:1px solid var(--line);margin-top:8px}
+article+article:before{content:"";display:block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin:-15px auto 16px;box-shadow:0 0 0 5px var(--surface)}
+.title{color:var(--accent)}
+.title h3{font-size:17px;font-weight:650}
+.title span{border-radius:20px;background:var(--soft);font-size:14px;font-weight:600;padding:3px 11px;white-space:nowrap}
+#reader .arabic{font:clamp(28px,6.9vw,36px)/1.82 "Noto Naskh Arabic","Times New Roman",serif;text-align:right;margin:9px 0 12px}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;min-height:40px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg);margin-right:5px}
+details[open] summary:after{transform:rotate(225deg)}
+details p{font:clamp(20px,4.7vw,23px)/1.48 Georgia,serif;margin:0 0 12px}
+.translation p{font:clamp(15px,3.8vw,17px)/1.5 system-ui,sans-serif}
+.actions{flex-wrap:wrap;margin-top:4px}
+label,.counter{display:flex;align-items:center;gap:8px}
+label{cursor:pointer;min-height:44px;font-size:14px;font-weight:500}
+input{width:20px;height:20px;margin:0;accent-color:#17674e}
+.done label{color:var(--accent)}
+.counter{margin-left:auto;user-select:none;gap:12px}
+.undo{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:15px}
+.dial{position:relative;display:grid;place-content:center;width:72px;height:72px;border-radius:50%;background:#096fae;line-height:1.12;padding:0}
+.dial svg{position:absolute;inset:4px;width:calc(100% - 8px);transform:rotate(-90deg);fill:none;stroke:#ffffff42;stroke-width:4}
+.dial .arc{stroke:white;stroke-linecap:round}
+.dial strong{font-size:22px;font-variant-numeric:tabular-nums}
+.dial small{font-size:11px;color:white}
+.dial:enabled:active{transform:scale(.97)}
+.dial:disabled{opacity:1;background:#196245}
+#backup button{margin:4px 4px 4px 0;font-size:15px;padding:10px}
+#backup p{font-size:15px}
+@media(max-width:350px){.counter{gap:6px}nav button{font-size:14px}h1{font-size:21px}}
+</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="bar"><h1>Мои азкары</h1><button id="theme">☾ Чёрный фон</button></div></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -87,27 +82,10 @@ const items=[
 ];
 // Вечером используется тот же пользовательский список, кроме утренних дуа.
 const titles=['Къулха · Аль-Ихляс','Фалякъ · Аль-Фаляк','Ан-Нас','Аят аль-Курси','Прославление Аллаха','Просьба о прощении','Слова единобожия','Упование на Аллаха','Довольство верой','Защита от вреда','Просьба о помощи','Слова прославления','О полезном знании','Благословение Пророку ﷺ'];
-const trans=[
-'Куль хува-Ллаху ахад. Аллаху-с-самад. Лям ялид ва лям юляд. Ва лям якул-ляху куфуван ахад.',
-'Куль а‘узу би-Рабби-ль-фаляк. Мин шарри ма халяк. Ва мин шарри гасикын иза вакаб. Ва мин шарри-н-наффасати фи-ль-‘укад. Ва мин шарри хасидин иза хасад.',
-'Куль а‘узу би-Рабби-н-нас. Малики-н-нас. Иляхи-н-нас. Мин шарри-ль-васваси-ль-ханнас. Аллязи ювасвису фи судури-н-нас. Мина-ль-джиннати ва-н-нас.',
+const trans=[null,null,null,
 'Аллаху ля иляха илля Хува-ль-Хайю-ль-Кайюм. Ля та’хузуху синатун ва ля наум. Ляху ма фи-с-самавати ва ма фи-ль-ард. Ман за-ллязи яшфа‘у ‘индаху илля би-изних? Я‘ляму ма байна айдихим ва ма хальфахум. Ва ля юхитуна би-шай’ин мин ‘ильмихи илля би-ма ша’. Васи‘а курсийюху-с-самавати ва-ль-ард. Ва ля я’удуху хифзухума, ва Хува-ль-‘Алийю-ль-‘Азым.'
 ];
-const refs=[
- ...[112,113,114].map(n=>['q'+n,'abudawud:5082']),
- ['q2:255','hisn:75'],['muslim:2692'],['muslim:2702a'],['muslim:2691'],
- ['q9:129','abudawud:5081'],['hisn:87','abudawud:5072'],['abudawud:5088'],
- ['hisn:88'],['muslim:2726a'],['ibnmajah:925'],['q33:56','bukhari:3370','hisn:98']
-];
-const notes={
- 5:'В хадисе говорится о ста просьбах о прощении за день. Цели для утра и вечера оставлены по вашему списку.',
- 6:'В хадисе указано сто повторений за день. Здесь счёт ведётся отдельно утром и вечером.',
- 7:'Текст взят из аята. О семи повторениях передаётся от Абу ад-Дарды. Аль-Альбани считал сообщение у Абу Дауда недостоверным.',
- 8:'Три повторения указаны в «Крепости мусульманина». Оценки достоверности передач различаются.',
- 10:'Аль-Хаким, 1/545. Ссылка ведёт на «Крепость мусульманина».',
- 13:'Здесь приведена краткая форма. У аль-Бухари текст длиннее. Десять повторений указаны в «Крепости мусульманина» для другой краткой формы.'
-};
-items.forEach((a,i)=>{a[2]=trans[i]||a[0];a[0]=titles[i];a.push(refs[i],notes[i])});
+items.forEach((a,i)=>{a[2]=i<trans.length?trans[i]:a[0];a[0]=titles[i]});
 function daily(pm){
  const time=pm?'هَذِهِ اللَّيْلَةِ':'هَذَا الْيَوْمِ', after=pm?'بَعْدَهَا':'بَعْدَهُ';
  const t=pm?'ха̄зихи-л-ляйляти':'ха̄за-ль-яуми', b=pm?'ба‘даха̄':'ба‘даху';
@@ -115,12 +93,12 @@ function daily(pm){
  return [pm?'Вечерняя дуа':'Утренняя дуа',
  `${pm?'أَمْسَيْنَا وَأَمْسَى':'أَصْبَحْنَا وَأَصْبَحَ'} الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ${time} وَخَيْرَ مَا ${after}، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي ${time} وَشَرِّ مَا ${after}، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ`,
  `${pm?'Амсайна̄ ва амса':'Асбах̣на̄ ва асбах̣а'}-ль-мульку лилля̄хи, ва-ль-х̣амду лилля̄хи. Ля̄ иля̄ха илля-Лла̄ху вах̣даху ля̄ шарӣка ляху, ляху-ль-мульку ва ляху-ль-х̣амду ва хува ‘аля̄ кулли шай’ин к̣адӣр. Рабби ас’алюка хайра ма̄ фӣ ${t} ва хайра ма̄ ${b}, ва а‘ӯзу бика мин шарри ма̄ фӣ ${t} ва шарри ма̄ ${b}. Рабби а‘ӯзу бика мина-ль-касали ва сӯ’и-ль-кибар. Рабби а‘ӯзу бика мин ‘аза̄бин фи-н-на̄ри ва ‘аза̄бин фи-ль-к̣абр.`,
- `Мы дожили до ${pm?'вечера':'утра'}, и вся власть ${pm?'этим вечером':'этим утром'} принадлежит Аллаху. Хвала Аллаху! Нет божества, достойного поклонения, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть, Ему хвала, и Он властен над всякой вещью. Господь мой, прошу Тебя о благе ${period} и о благе того, что будет после ${pron}. Прибегаю к Твоей защите от зла ${period} и от зла того, что будет после ${pron}. Господь мой, ищу у Тебя защиты от лени и тягот старости. Господь мой, ищу у Тебя защиты от мучений в Огне и мучений в могиле.`,1,['muslim:2723b','hisn:77']];
+ `Мы дожили до ${pm?'вечера':'утра'}, и вся власть ${pm?'этим вечером':'этим утром'} принадлежит Аллаху. Хвала Аллаху! Нет божества, достойного поклонения, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть, Ему хвала, и Он властен над всякой вещью. Господь мой, прошу Тебя о благе ${period} и о благе того, что будет после ${pron}. Прибегаю к Твоей защите от зла ${period} и от зла того, что будет после ${pron}. Господь мой, ищу у Тебя защиты от лени и тягот старости. Господь мой, ищу у Тебя защиты от мучений в Огне и мучений в могиле.`,1];
 }
 const forgiveness=['Саййид аль-истигфар',
 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
 'Алла̄хумма анта раббӣ, ля̄ иля̄ха илля̄ анта. Халяк̣танӣ ва ана̄ ‘абдука, ва ана̄ ‘аля̄ ‘ахдика ва ва‘дика ма-стат̣а‘ту. А‘ӯзу бика мин шарри ма̄ с̣ана‘ту. Абӯ’у ляка би-ни‘матика ‘аляйя ва абӯ’у би-занбӣ, фагфир лӣ, фа-иннаху ля̄ ягфиру-з-зунӯба илля̄ ант.',
-'О Аллах, Ты — мой Господь. Нет божества, достойного поклонения, кроме Тебя. Ты создал меня, и я — Твой раб. Я верен завету с Тобой и данному Тебе обещанию, насколько мне хватает сил. Прибегаю к Твоей защите от зла того, что я совершил. Признаю дарованную мне Тобой милость и признаю свой грех. Прости же меня, ведь никто, кроме Тебя, не прощает грехи.',1,['bukhari:6306']];
+'О Аллах, Ты — мой Господь. Нет божества, достойного поклонения, кроме Тебя. Ты создал меня, и я — Твой раб. Я верен завету с Тобой и данному Тебе обещанию, насколько мне хватает сил. Прибегаю к Твоей защите от зла того, что я совершил. Признаю дарованную мне Тобой милость и признаю свой грех. Прости же меня, ведь никто, кроме Тебя, не прощает грехи.',1];
 const lists={morning:[...items,daily(false),forgiveness],evening:[...items.filter((a,i)=>i!==11&&i!==12),daily(true),forgiveness]};
 let category='morning',data={};
 const key='azkar_custom_v2', $=id=>document.getElementById(id);
@@ -226,11 +204,6 @@ function bindCounter(el){
   undo.onclick=()=>change(-1);
   el.onchange=()=>change(0);
 }
-const names={hisn:'Крепость мусульманина',muslim:'Муслим',bukhari:'Аль-Бухари',abudawud:'Абу Дауд',ibnmajah:'Ибн Маджа'};
-function link(id){
- const q=id.startsWith('q'),[book,num]=id.split(':');
- return `<a target="_blank" rel="noopener noreferrer" href="${q?'https://quran.com/'+id.slice(1).replace(':','/'):'https://sunnah.com/'+id}">${q?'Коран '+id.slice(1):names[book]+' № '+num}</a>`;
-}
 const themeKey='azkar_theme';
 function setTheme(dark){
  document.documentElement.classList.toggle('dark',dark);
@@ -263,12 +236,10 @@ function render(){
  $('heading').textContent=category==='morning'?'Утренние азкары':'Вечерние азкары';
  $('date').textContent=new Date().toLocaleDateString('ru-RU');
  $('list').innerHTML=positions.map(i=>{const a=list[i];return `<article id="azkar-${i}" class="${s.checked[i]?'done':''}">
- <h3>${a[0]}</h3>
+ <div class="title"><h3>${a[0]}</h3><span aria-label="Повторения">× ${a[4]??1}</span></div>
  <div class="arabic" lang="ar" dir="rtl">${a[1]}</div>
  <details class="translation" open><summary>Перевод смысла</summary><p>${a[3]}</p></details>
- <details open><summary>Транскрипция</summary><p>${a[2]}</p></details>
- <div class="meta"><div><span>Повторения</span>${a[4]??1}</div><div><span>Источники</span>${a[5].map(link).join('<br>')}</div></div>
- ${a[6]?'<aside>'+a[6]+'</aside>':''}
+ ${a[2]?`<details open><summary>Транскрипция</summary><p>${a[2]}</p></details>`:''}
  <div class="actions"><label><input type="checkbox" data-i="${i}" ${s.checked[i]?'checked':''}>${s.checked[i]?'✓ Прочитано':'Я прочитал'}</label>
  ${counter(a,i,s)}</div></article>`}).join('');
  $('list').querySelectorAll('input').forEach(bindCounter);
