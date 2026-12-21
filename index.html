@@ -11,7 +11,12 @@ header .bar{max-width:680px;margin:9px auto 0;border-top:1px solid #ffffff36;pad
 .bar,.title,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 button{border:0;border-radius:12px;background:#155a48;color:white;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:disabled{opacity:.5;cursor:default}
-#theme{border:1px solid #ffffff66;background:#ffffff0d;font-size:14px;min-height:40px;padding:6px 13px;border-radius:24px}
+#theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:#f5dcab}
+#theme svg{fill:transparent;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
+#theme[aria-pressed="true"] svg{fill:currentColor}
+#theme:focus-visible{outline:2px solid currentColor}
+#theme:active{background:#ffffff1a}
+@media(prefers-reduced-motion:no-preference){#theme svg{transition:fill .2s ease}}
 main{max-width:720px;margin:auto;padding:14px clamp(14px,4vw,22px)}
 nav{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
 nav button{flex:1;background:transparent;color:var(--accent);font-size:15px;font-weight:600}
@@ -62,7 +67,7 @@ input{width:20px;height:20px;margin:0;accent-color:#17674e}
 #backup button{margin:4px 4px 4px 0;font-size:15px;padding:10px}
 #backup p{font-size:15px}
 @media(max-width:350px){.counter{gap:6px}nav button{font-size:14px}h1{font-size:21px}}
-</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="bar"><h1>Мои азкары</h1><button id="theme">☾ Чёрный фон</button></div></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
+</style></head><body><header><div>Бисмиллях1и р Рохьманир Рохьийм</div><div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="bar"><h1>Мои азкары</h1><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning">☀️ Утренние</button><button id="evening">🌙 Вечерние</button></nav><section class="card overview"><strong id="heading"></strong><div id="date"></div><div id="status"></div><a id="jump" href="#calendar">Календарь</a><progress id="progress"></progress><a id="continue" hidden>Продолжить чтение ↓</a></section><div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar"><h2>История чтения</h2><p id="total"></p><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><section class="card" id="backup"><h3>Резервная копия</h3><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p><a href="#reader" class="back">Вернуться к чтению ↑</a></section></main><script>
 // Название, арабский текст, транскрипция, перевод смысла, число повторений.
 const items=[
 ['Къулха','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','','Скажи: Он — Аллах Единый. Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему.',3],
@@ -207,7 +212,7 @@ function bindCounter(el){
 const themeKey='azkar_theme';
 function setTheme(dark){
  document.documentElement.classList.toggle('dark',dark);
- $('theme').textContent=dark?'☀ Белый фон':'☾ Чёрный фон';
+ $('theme').setAttribute('aria-pressed',String(dark));
 }
 let dark=false;
 try{dark=localStorage.getItem(themeKey)==='dark'}catch{}
