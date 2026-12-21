@@ -1,6 +1,6 @@
 const root=self.registration.scope;
 const prefix='azkar-offline-';
-const cacheName=prefix+'v1';
+const cacheName=prefix+'v2';
 const assets=['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(x=>new URL(x,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
