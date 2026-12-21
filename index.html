@@ -41,7 +41,6 @@ nav .active{background:#155a48;color:white}
 #progress::-webkit-progress-bar{background:var(--line)}
 #progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
 #progress::-moz-progress-bar{background:var(--accent);border-radius:6px}
-#closing{margin:24px auto 6px;padding:0 12px;color:var(--accent);text-align:center;font:600 19px/1.5 Georgia,serif;text-wrap:balance}
 #status{margin:14px 8px 0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
 small{color:var(--muted)}
 h2,h3{margin:0;font-size:18px}
@@ -90,13 +89,16 @@ details p{font:clamp(18px,4.3vw,21px)/1.48 Georgia,serif;margin:0 0 12px}
 #installHelp p{font:15px/1.5 system-ui,sans-serif;margin:6px 0 12px}
 #nativeInstall,#closeHelp{width:100%}
 #closeHelp{margin-top:5px}
-.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calnav button{padding:8px 15px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#edf0ed;color:#46564e;font-size:15px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin:16px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{opacity:.45}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}.calnav button{min-width:44px;font-size:23px;padding:0 10px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{font-size:12px;color:#65786d}.calday{min-height:2.25em;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#edf0ed;color:#46564e;font-size:14px;position:relative}.calday.both,.dot.both{background:#23764b;color:white}.calday.am,.dot.am{background:#f5dc8c;color:#594300}.calday.pm,.dot.pm{background:#d3e6fa;color:#174a78}.calday.today{outline:2px solid #174d3b;outline-offset:1px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12px;margin:10px 0 6px}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:#edf0ed;margin-right:5px}.calday.future{background:var(--soft);color:var(--muted)}
  
 
 .dark .calday.today{outline-color:var(--accent)}
 .dark .weekday{color:var(--muted)}
 
-#calendar{scroll-margin-top:12px}
+#calendar{scroll-margin-top:12px;max-width:380px;margin:16px auto 10px;padding:12px}
+#calendar h2{text-align:center;font-size:17px}
+#calendar small{display:block;text-align:center;font-size:12px}
+#calendar .weekday{color:var(--muted)}
 .readRow{display:flex;align-items:center;justify-content:space-between;margin:14px 8px 0;gap:8px;font-size:13px}
 .readRow #status{margin:0}
 .readRow a,#installApp{color:var(--link);font-weight:600;text-decoration:none}
@@ -108,7 +110,7 @@ details:not(.translation) p{white-space:pre-wrap}
 #metricsChoice div{display:flex;gap:10px;flex-wrap:wrap}
 #metricsChoice button{flex:1;font-size:14px}
 main:has(#metricsChoice:not([hidden])){padding-bottom:calc(180px + env(safe-area-inset-bottom))}
-</style></head><body><header><div class="bar"><a id="jump" href="#calendar" aria-label="Календарь чтения"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg></a><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><div class="readRow"><div id="status" role="status"></div><a class="calendar-link" href="#calendar">Календарь</a></div><progress id="progress" aria-label="Прогресс чтения" value="0" max="16"></progress>
+</style></head><body><header><div class="bar"><a id="jump" href="#calendar" aria-label="Календарь чтения"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg></a><div class="heading"><time id="hijri" aria-live="polite"></time><h1>Мои азкары</h1></div><button id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg></button></div></header><main><nav><button id="morning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Утренние</button><button id="evening"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>Вечерние</button></nav><div class="readRow"><div id="status" role="status"></div></div><progress id="progress" aria-label="Прогресс чтения" value="0" max="16"></progress>
 <dialog id="installHelp" aria-labelledby="appTitle">
 <div class="appTitle"><img width="52" height="52" src="./icon-192.png" alt=""><h2 id="appTitle">Мои азкары</h2></div>
 <div id="installOptions"><p>Установите приложение на главный экран. Перед первым чтением без сети откройте его с интернетом.</p>
@@ -116,7 +118,7 @@ main:has(#metricsChoice:not([hidden])){padding-bottom:calc(180px + env(safe-area
 <details id="chromeHelp"><summary>Android и компьютер</summary><p>Откройте сайт в Chrome. В меню ⋮ выберите «Установить и создать ярлык» → «Установить». В некоторых версиях пункт называется «Добавить на главный экран». На компьютере можно нажать значок установки в адресной строке.</p></details>
 <button id="nativeInstall" hidden>Установить приложение</button></div><details id="backup"><summary>Резервная копия</summary><p>История сохраняется автоматически в этом браузере. Перед очисткой данных или сменой телефона скачайте файл. Обновляйте копию регулярно.</p><button id="download">Скачать историю</button><button id="restore">Восстановить из файла</button><input id="file" type="file" accept=".json,application/json" hidden><button id="persist">Защитить от автоочистки</button><p role="status" id="notice"></p></details>
 <button id="closeHelp">Закрыть</button></dialog>
-<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><p id="closing">Да убережёт тебя Аллах от всего зла.</p><section class="card" id="calendar"><h2>История чтения</h2><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><div class="readRow"><button id="installApp" aria-haspopup="dialog">Установка и резервная копия</button><a href="#jump">Наверх ↑</a></div><button id="metricsSettings" type="button" aria-controls="metricsChoice">Настройки статистики</button>
+<div id="warning" role="alert"></div><section id="reader"><div id="list"></div></section><p id="finish" role="status" style="text-align:center;font-weight:bold"></p><section class="card" id="calendar" tabindex="-1" aria-labelledby="historyTitle"><h2 id="historyTitle">История чтения</h2><div class="calnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="Следующий месяц">›</button></div><div class="calgrid" id="history"></div><div class="legend"><span><i class="dot both"></i>Утро и вечер</span><span><i class="dot am"></i>Только утро</span><span><i class="dot pm"></i>Только вечер</span><span><i class="dot"></i>Не завершено</span></div><small>История хранится в этом браузере.</small></section><div class="readRow"><button id="installApp" aria-haspopup="dialog">Установка и резервная копия</button><a href="#jump">Наверх ↑</a></div><button id="metricsSettings" type="button" aria-controls="metricsChoice">Настройки статистики</button>
 <aside id="metricsChoice" hidden aria-label="Статистика посещений">
 <p>Разрешить Яндекс Метрике использовать cookie для подсчёта посетителей? Ваши отметки чтения останутся на устройстве.</p>
 <div><button id="metricsNo">Отказаться</button><button id="metricsYes">Разрешить</button></div>
@@ -368,6 +370,7 @@ let monthView=new Date();monthView.setDate(1);
 function renderCalendar(){
 const y=monthView.getFullYear(),m=monthView.getMonth();
 $('month').textContent=monthView.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+const dayLabel=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
 let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="weekday">${x}</div>`).join('');
 html+='<div></div>'.repeat((new Date(y,m,1).getDay()+6)%7);
 for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
@@ -375,7 +378,7 @@ const k=`${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
 const a=!!data[k]?.morning?.finished,b=!!data[k]?.evening?.finished;
 const status=a&&b?'both':a?'am':b?'pm':'';
 const desc=a&&b?'Утро и вечер':a?'Только утро':b?'Только вечер':'Не завершено';
-html+=`<div class="calday ${status} ${k===day()?'today':''} ${k>day()?'future':''}" aria-label="${i}: ${desc}" title="${desc}">${i}</div>`;
+html+=`<div role="img" class="calday ${status} ${k===day()?'today':''} ${k>day()?'future':''}" aria-label="${dayLabel.format(new Date(y,m,i))}, ${k===day()?'сегодня, ':''}${desc}" title="${desc}">${i}</div>`;
 }
 $('history').innerHTML=html;
 }
